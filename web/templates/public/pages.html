@@ -1,0 +1,48 @@
+{{define "articles"}}<section class="archive-page">
+  <header class="archive-title shell"><p class="breadcrumb">হোম / প্রবন্ধ</p><h1>প্রবন্ধ ও বিশ্লেষণ</h1></header>
+  <div class="archive-filter-wrap"><form class="archive-filter shell" action="/articles" method="get">
+    <label><span>অনুসন্ধান</span><input name="q" placeholder="প্রবন্ধ, বিষয় বা লেখক খুঁজুন"></label>
+    <label><span>বিষয়</span><select name="topic"><option value="">সব বিষয়</option><option>সাংবিধানিক আইন</option><option>ডিজিটাল অধিকার</option><option>পরিবেশ আইন</option><option>সাক্ষ্য আইন</option></select></label>
+    <label><span>লেখক</span><select name="author"><option value="">সব লেখক</option>{{range .Authors}}<option>{{.Name}}</option>{{end}}</select></label>
+    <label><span>সময়</span><select name="sort"><option value="latest">সর্বশেষ</option><option value="oldest">পুরাতন</option></select></label>
+  </form></div>
+  <div class="archive-layout shell">
+    <div class="archive-main">
+      <div class="archive-grid">
+        {{range $i,$a := .Articles}}<article class="archive-card"><a href="/articles/{{$a.Slug}}"><div class="archive-card-image"><img loading="lazy" src="{{if lt $i 1}}/static/images/editorial-evidence.svg{{else}}{{$a.Image}}{{end}}" alt="{{$a.Category}} বিষয়ক প্রবন্ধ"><span>{{$a.Category}}</span></div><div class="archive-card-body"><h2>{{$a.Title}}</h2><p>{{$a.Excerpt}}</p><div class="archive-card-credit"><img src="/static/images/ain-onweshon-logo.svg" alt=""><span><b>আইন অন্বেশন</b><small>{{$a.Date}}</small></span></div></div></a></article>{{end}}
+      </div>
+      <nav class="archive-pagination" aria-label="পাতা নির্বাচন"><a href="#" aria-disabled="true">পূর্ববর্তী</a><a class="current" href="#">১</a><a href="#">২</a><a href="#">পরবর্তী</a></nav>
+    </div>
+    <aside class="archive-rail">
+      <section><div class="rail-heading"><span>সর্বাধিক পঠিত</span></div>
+        {{range $i,$a := .Articles}}{{if lt $i 4}}<article class="rail-card"><a href="/articles/{{$a.Slug}}"><img src="{{$a.Image}}" alt="{{$a.Category}}"><div><h3>{{$a.Title}}</h3><p>{{$a.Author}} · {{$a.Date}}</p></div></a></article>{{end}}{{end}}
+      </section>
+      <section class="topic-rail"><div class="rail-heading"><span>বিষয়ভিত্তিক অন্বেষণ</span></div>
+        {{range $i,$t := .Topics}}{{if lt $i 5}}<a href="/topics/{{$t.Slug}}">{{$t.Name}} <b>→</b></a>{{end}}{{end}}
+      </section>
+    </aside>
+  </div>
+  <section class="archive-reference-section shell">
+    <div class="reference-section-head"><div><span class="eyebrow">পাঠকদের প্রিয়</span><h2>সর্বাধিক পঠিত</h2></div></div>
+    <div class="archive-feature-grid">
+      {{range $i,$a := .Articles}}{{if lt $i 3}}<article class="archive-feature-card"><a href="/articles/{{$a.Slug}}"><div class="archive-feature-media"><img loading="lazy" src="{{if eq $i 0}}/static/images/archive-digital.svg{{else if eq $i 1}}/static/images/archive-dialogue.svg{{else}}/static/images/archive-climate.svg{{end}}" alt="{{$a.Category}}"><span>{{$a.Category}}</span></div><div class="archive-feature-copy"><h3>{{$a.Title}}</h3><p>{{$a.Excerpt}}</p><span class="archive-read-link">প্রবন্ধটি পড়ুন →</span></div><div class="archive-card-credit"><img src="/static/images/ain-onweshon-logo.svg" alt=""><span><b>আইন অন্বেশন</b><small>{{$a.Category}} · {{$a.Date}}</small></span><span class="archive-bookmark" aria-hidden="true">♡</span></div></a></article>{{end}}{{end}}
+    </div>
+  </section>
+  <section class="archive-reference-section archive-topic-section shell">
+    <div class="reference-section-head"><div><span class="eyebrow">আইনক্ষেত্র অন্বেষণ করুন</span><h2>বিষয়ভিত্তিক অন্বেষণ</h2></div><a href="/topics">সব বিষয় →</a></div>
+    <div class="archive-topic-grid">
+      {{range $i,$t := .Topics}}{{if lt $i 3}}<a class="archive-topic-card" href="/topics/{{$t.Slug}}"><div class="archive-topic-media"><img loading="lazy" src="{{if eq $i 0}}/static/images/archive-library.svg{{else if eq $i 1}}/static/images/archive-network.svg{{else}}/static/images/archive-mountain.svg{{end}}" alt="{{$t.Name}}"><span class="field-icon">আইন</span></div><div class="archive-topic-copy"><h3>{{$t.Name}}</h3><p>{{$t.Description}}</p><div><span>১টি প্রকাশনা</span><b>→</b></div></div></a>{{end}}{{end}}
+    </div>
+  </section>
+</section>{{end}}
+
+{{define "article-detail"}}<article class="article-detail shell" x-data="{size:19}">
+<nav class="breadcrumb">হোম / প্রবন্ধ / ডিজিটাল আইন</nav><header><span class="category">ডিজিটাল আইন · প্রদর্শনী প্রবন্ধ</span><h1>ডিজিটাল যুগে ব্যক্তিগত গোপনীয়তা ও নাগরিক অধিকার</h1><p class="subtitle">ডিজিটাল তথ্য, নাগরিক স্বাধীনতা এবং রাষ্ট্রীয় নজরদারির আইনি সীমা নিয়ে এক প্রাসঙ্গিক পাঠ।</p><div class="article-byline"><img src="/static/images/constitution.svg" alt="নাদিয়া রহমানের প্রোফাইল"><div><strong>নাদিয়া রহমান</strong><span>প্রকাশ: ২৭ ডিসেম্বর ২০২৬ · হালনাগাদ: ২৮ ডিসেম্বর ২০২৬ · ৮ মিনিট পাঠ</span></div></div><div class="reading-tools"><button onclick="navigator.clipboard?.writeText(location.href); alert('লিংক কপি করা হয়েছে')">লিংক কপি</button><button onclick="window.print()">মুদ্রণ</button><button @click="size=Math.max(16,size-1)">অক্ষর ছোট</button><button @click="size=Math.min(24,size+1)">অক্ষর বড়</button></div></header>
+<figure class="article-cover"><img src="/static/images/digital-rights.svg" alt="ডিজিটাল অধিকার ও গোপনীয়তা"><figcaption>প্রদর্শনী প্রচ্ছদ — বিষয়ভিত্তিক গঠনমূলক ছবি।</figcaption></figure>
+<div class="reading-layout"><aside class="toc"><h2>এই লেখায়</h2><a href="#intro">প্রেক্ষাপট</a><a href="#scope">আইনি সীমা</a><a href="#balance">ভারসাম্য</a></aside><div class="article-body" :style="'font-size:'+size+'px'"><h2 id="intro">প্রেক্ষাপট</h2><p>ডিজিটাল পরিবেশে তথ্য সঞ্চয়, প্রক্রিয়াকরণ এবং বিশ্লেষণ ব্যক্তিগত জীবন সম্পর্কে জ্ঞান সৃষ্টি করছে। এই প্রেক্ষাপটে গোপনীয়তা, স্বতন্ত্রতা এবং আইনসঙ্গত নিয়ন্ত্রণের প্রশ্ন গুরুত্বপূর্ণ।</p><blockquote>গোপনীয়তার সুরক্ষা ব্যক্তি ও রাষ্ট্রের সম্পর্কের একটি মৌলিক অংশ হতে পারে।</blockquote><h2 id="scope">আইনি সীমা</h2><p>যেকোনো তথ্য সংগ্রহ বা নজরদারি—প্রয়োজন, আনুপাতিকতা, স্বচ্ছতা এবং জবাবদিহিতার মূলনীতির আলোকে মূল্যায়ন করা প্রয়োজন। এই প্রবন্ধটি কোনো নির্দিষ্ট আদালতের সিদ্ধান্ত বা প্রতিষ্ঠিত ফলাফল দাবি করে না।</p><h2 id="balance">ভারসাম্য</h2><p>নিরাপত্তা ও স্বাধীনতার মধ্যে ভারসাম্য নির্ধারণে আইনি সুরক্ষা, প্রযুক্তিগত নকশা এবং জনজবাবদিহিতা একসঙ্গে বিবেচনা করা যেতে পারে।</p><h3>পাঠের জন্য মূল বিষয়</h3><ul><li>তথ্য সংগ্রহের উদ্দেশ্য স্বচ্ছ হওয়া।</li><li>প্রয়োজনীয়তার সীমা অনুসরণ করা।</li><li>তথ্য অধিকার ও প্রতিকার উপলব্ধ রাখা।</li></ul></div><aside class="related-side"><h2>সম্পর্কিত</h2>{{range .Articles}}{{if lt 3 4}}<a href="/articles/{{.Slug}}">{{.Title}}</a>{{end}}{{end}}</aside></div>
+<section class="author-box"><img src="/static/images/constitution.svg" alt="নাদিয়া রহমান"><div><h2>লেখক পরিচিতি</h2><h3>নাদিয়া রহমান</h3><p>ডিজিটাল অধিকার ও গোপনীয়তা নিয়ে লেখালেখি করেন। প্রাতিষ্ঠানিক অনুমোদিত তথ্য এখানে যোগ করা হয়নি।</p><a href="/authors/nadia-rahman">লেখকের প্রোফাইল →</a></div></section>
+<section class="comments"><h2>আলোচনা</h2><p>নিচের মন্তব্যগুলো প্রদর্শনী; মন্তব্য সংরক্ষণ করা হচ্ছে না।</p><article><strong>প্রদর্শনী পাঠক</strong><p>এই বিষয়ে পাঠকের গোপনীয়তা অধিকার নিয়ে আরও পর্যালোচনা দরকার।</p></article><form data-demo-form><label for="comment">মন্তব্য লিখুন</label><textarea id="comment" required></textarea><button>মন্তব্য পাঠান</button><p class="form-note">এই প্রদর্শনীতে মন্তব্য স্থায়ীভাবে সংরক্ষিত হবে না।</p></form></section>
+</article>{{end}}
+
+{{define "generic"}}<section class="page-shell shell"><p class="breadcrumb">হোম / {{.Title}}</p><h1>{{.Title}}</h1><div class="placeholder-panel"><p>এই বিভাগটি পরবর্তী সংযোগের জন্য প্রস্তুত। নির্বাচিত নেভিগেশন ও কাঠামো উপলব্ধ।</p><a class="read-more" href="/">প্রচ্ছদে ফিরুন →</a></div></section>{{end}}
+{{define "notfound"}}<section class="page-shell shell error-page"><span>৪০৪</span><h1>পৃষ্ঠা খুঁজে পাওয়া যায়নি।</h1><p>আপনি যে পৃষ্ঠাটি খুঁজছেন সেটি সরানো হয়েছে অথবা ঠিকানাটি পরিবর্তিত হয়েছে।</p><a class="submit-link" href="/">প্রচ্ছদে ফিরে যান</a></section>{{end}}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1200" role="img" aria-labelledby="title">
+  <title id="title">গ্রন্থাগারের আলোকচিত্র</title>
+  <rect width="1000" height="1200" fill="#1b211d"/>
+  <g opacity=".55">
+    <rect x="35" y="70" width="930" height="1060" fill="#26352f"/>
+    <g fill="#090b0a">
+      <rect x="70" y="110" width="175" height="920"/><rect x="270" y="110" width="175" height="920"/>
+      <rect x="470" y="110" width="175" height="920"/><rect x="670" y="110" width="175" height="920"/>
+      <rect x="870" y="110" width="95" height="920"/>
+    </g>
+    <g fill="#6b745f" opacity=".45">
+      <rect x="85" y="150" width="145" height="18"/><rect x="85" y="390" width="145" height="18"/><rect x="85" y="630" width="145" height="18"/><rect x="85" y="870" width="145" height="18"/>
+      <rect x="285" y="150" width="145" height="18"/><rect x="285" y="390" width="145" height="18"/><rect x="285" y="630" width="145" height="18"/><rect x="285" y="870" width="145" height="18"/>
+      <rect x="485" y="150" width="145" height="18"/><rect x="485" y="390" width="145" height="18"/><rect x="485" y="630" width="145" height="18"/><rect x="485" y="870" width="145" height="18"/>
+    </g>
+  </g>
+  <rect width="1000" height="1200" fill="#07110e" opacity=".56"/>
+  <path d="M0 0h1000v1200H0z" fill="#103c32" opacity=".18"/>
+</svg>

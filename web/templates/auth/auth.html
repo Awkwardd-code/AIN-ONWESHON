@@ -1,0 +1,88 @@
+{{define "auth-base"}}<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}} — আইন অন্বেশন</title>
+<link rel="icon" type="image/svg+xml" href="/static/images/ain-onweshon-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/site.css">
+<meta name="csrf-token" content="{{.CSRFToken}}">
+<script defer src="/static/js/site.js"></script>
+<script defer src="https://unpkg.com/alpinejs@3.14.8/dist/cdn.min.js"></script>
+</head>
+<body class="auth-body">
+<div class="auth-shell">
+  <section class="auth-story" style="--auth-image:url('/static/images/auth-library.svg')">
+    <a class="auth-brand" href="/"><img src="/static/images/ain-onweshon-logo.svg" alt=""><span><strong>আইন অন্বেশন</strong><small>আইডিয়া · বিচার · সমাজ</small></span></a>
+    <div class="auth-story-copy">
+      <span class="eyebrow">আইন অন্বেশনে স্বাগতম</span>
+      {{if eq .TemplateName "register"}}<h2>জ্ঞানচর্চার<br>একটি যৌথ আয়োজন</h2><p>নতুন প্রজন্মের আইন, নীতি ও গবেষণার কথোপকথনে যুক্ত হোন।</p>{{else if eq .TemplateName "forgot-password"}}<h2>স্মৃতিমান হোন।<br>সংযুক্ত থাকুন।</h2><p>একটি সুরক্ষিত পদক্ষেপে অ্যাকাউন্টের প্রবেশাধিকার পুনরুদ্ধার করুন।</p>{{else}}<h2>কৌতূহলী থাকুন।<br>সংযুক্ত থাকুন।</h2><p>আইনি জ্ঞান, গবেষণামূলক দৃষ্টিভঙ্গি এবং বৈশ্বিক আইনি সম্প্রদায়ের সঙ্গে যুক্ত থাকুন।</p>{{end}}
+      <blockquote>“জ্ঞানভিত্তিক কথোপকথনের জন্য স্থান তৈরি করতে মুক্ত চিন্তা প্রয়োজন।”</blockquote>
+    </div>
+    <div class="auth-story-foot">গবেষণা · দৃষ্টিভঙ্গি · সম্প্রদায়</div>
+  </section>
+  <main class="auth-panel">
+    <a class="auth-home" href="/">← হোম</a>
+    {{if eq .TemplateName "login"}}{{template "login" .}}
+    {{else if eq .TemplateName "register"}}{{template "register" .}}
+    {{else if eq .TemplateName "verify-email"}}{{template "verify-email" .}}
+    {{else if eq .TemplateName "forgot-password"}}{{template "forgot-password" .}}
+    {{else if eq .TemplateName "reset-password"}}{{template "reset-password" .}}
+    {{else if eq .TemplateName "reset-password-invalid"}}{{template "reset-password-invalid" .}}{{end}}
+    <p class="auth-disclaimer">আইন অন্বেশন একটি স্বাধীন বাংলা প্রকাশনা এবং জ্ঞানচর্চার প্ল্যাটফর্ম।</p>
+  </main>
+</div>
+</body></html>{{end}}
+
+{{define "login"}}
+<section class="auth-form-wrap"><span class="auth-kicker">সদস্য প্রবেশ</span><h1>ফিরে আসায় স্বাগতম</h1><p class="auth-lead">আইনি জ্ঞান অন্বেষণ ও বৈশ্বিক আইনি সম্প্রদায়ের সঙ্গে সংযুক্ত থাকতে প্রবেশ করুন।</p>
+<form class="auth-form" method="post" action="/login">
+  <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+  <label>ই-মেইল ঠিকানা<input name="email" type="email" autocomplete="email" placeholder="আপনার ই-মেইল" required></label>
+  <label>পাসওয়ার্ড<span class="password-field"><input name="password" type="password" autocomplete="current-password" placeholder="••••••••" required><button type="button" data-password-toggle>দেখুন</button></span></label>
+  <div class="auth-form-row">  <input type="hidden" name="return_to" value="{{.ReturnTo}}">
+  <a href="/forgot-password">পাসওয়ার্ড ভুলে গেছেন?</a></div>
+  <button class="auth-primary" type="submit">প্রবেশ করুন</button>
+</form>
+<div class="auth-divider"><span>অথবা প্রবেশ করুন</span></div>
+<a class="oauth-button" href="/auth/google?return_to={{.ReturnTo}}"><b>G</b> Google দিয়ে প্রবেশ করুন</a>
+<p class="auth-switch">আইন অন্বেশনে নতুন? <a href="/register">অ্যাকাউন্ট তৈরি করুন</a></p>
+</section>{{end}}
+
+{{define "register"}}
+<section class="auth-form-wrap register"><span class="auth-kicker">প্রোফাইল তৈরি করুন</span><h1>গ্লোবাল আইনি<br>সম্প্রদায়ে যুক্ত হোন</h1><p class="auth-lead">একটি আইন অন্বেশন প্রোফাইল তৈরি করে পড়া, লেখা এবং আলোচনা শুরু করুন।</p>
+<form class="auth-form" method="post" action="/register">
+  <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+  <div class="auth-form-grid"><label>পূর্ণ নাম<input name="full_name" autocomplete="name" placeholder="আপনার পূর্ণ নাম" required></label><label>ই-মেইল ঠিকানা<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label></div>
+  <div class="auth-form-grid"><label>মোবাইল নম্বর (ঐচ্ছিক)<input name="phone" type="tel" autocomplete="tel" placeholder="আপনার মোবাইল নম্বর"></label><label>পেশা (ঐচ্ছিক)<input name="profession" placeholder="আপনার পেশা"></label></div>
+  <div class="auth-form-grid"><label>প্রতিষ্ঠান (ঐচ্ছিক)<input name="institution" placeholder="প্রতিষ্ঠানের নাম"></label><label>বিভাগ (ঐচ্ছিক)<input name="department" placeholder="বিভাগের নাম"></label></div>
+  <label>পাসওয়ার্ড<span class="password-field"><input name="password" type="password" autocomplete="new-password" placeholder="কমপক্ষে ১২ অক্ষর" minlength="12" required><button type="button" data-password-toggle>দেখুন</button></span></label>
+  <div class="password-meter" data-password-meter><div><span></span></div><small>পাসওয়ার্ডের শক্তি: লিখতে শুরু করুন</small></div>
+  <label>পাসওয়ার্ড নিশ্চিত করুন<span class="password-field"><input name="password_confirm" type="password" autocomplete="new-password" placeholder="পাসওয়ার্ড আবার লিখুন" minlength="12" required><button type="button" data-password-toggle>দেখুন</button></span></label>
+  <label class="check"><input type="checkbox" name="terms_accepted" value="true" required> <a href="/terms">ব্যবহারের শর্তাবলি</a> মেনে চলি</label>
+  <label class="check"><input type="checkbox" name="privacy_accepted" value="true" required> <a href="/privacy-policy">গোপনীয়তা নীতি</a> মেনে চলি</label>
+  <button class="auth-primary" type="submit">অ্যাকাউন্ট তৈরি করুন</button>
+</form>
+<div class="auth-divider"><span>অথবা চলুন</span></div>
+<a class="oauth-button" href="/auth/google"><b>G</b> Google দিয়ে শুরু করুন</a>
+<p class="auth-switch">ইতিমধ্যে অ্যাকাউন্ট আছে? <a href="/login">প্রবেশ করুন</a></p>
+</section>{{end}}
+
+{{define "verify-email"}}<section class="auth-form-wrap"><span class="auth-kicker">ই-মেইল যাচাই</span><h1>আপনার ইমেইল যাচাই করুন</h1><p class="auth-lead">আপনার ইমেইল ঠিকানায় পাঠানো ৮ অক্ষরের যাচাইকরণ কোডটি প্রবেশ করুন।</p><form class="auth-form" method="post" action="/verify-email"><input type="hidden" name="csrf_token" value="{{.CSRFToken}}"><label>যাচাইকরণ কোড<input name="code" maxlength="8" minlength="8" inputmode="text" autocomplete="one-time-code" placeholder="৮ অক্ষরের কোড" required></label><button class="auth-primary" type="submit">যাচাই করুন</button></form><form method="post" action="/verify-email/resend"><input type="hidden" name="csrf_token" value="{{.CSRFToken}}"><button class="auth-secondary" type="submit">কোড পুনরায় পাঠান</button></form></section>{{end}}
+
+{{define "forgot-password"}}<section class="auth-form-wrap"><span class="auth-kicker">অ্যাকাউন্ট পুনরুদ্ধার</span><h1>পাসওয়ার্ড ভুলে গেছেন?</h1><p class="auth-lead">আপনার নিবন্ধিত ইমেইল ঠিকানা লিখুন। যোগ্য অ্যাকাউন্টের জন্য পাসওয়ার্ড পরিবর্তনের নির্দেশনা পাঠানো হবে।</p><form class="auth-form" method="post" action="/forgot-password"><input type="hidden" name="csrf_token" value="{{.CSRFToken}}"><label>ইমেইল ঠিকানা<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label><button class="auth-primary" type="submit">রিসেট লিংক পাঠান</button></form><p class="auth-switch"><a href="/login">← প্রবেশে ফিরে যান</a></p></section>{{end}}
+
+{{define "reset-password"}}<section class="auth-form-wrap"><span class="auth-kicker">একটি সুরক্ষিত ধাপ</span><h1>নতুন পাসওয়ার্ড তৈরি করুন</h1><p class="auth-lead">একটি শক্তিশালী নতুন পাসওয়ার্ড লিখুন। পরিবর্তনের পর সব সক্রিয় সেশন বাতিল হবে।</p><form class="auth-form" method="post" action="/reset-password"><input type="hidden" name="csrf_token" value="{{.CSRFToken}}"><input type="hidden" name="token" value="{{.ResetToken}}"><label>নতুন পাসওয়ার্ড<span class="password-field"><input name="password" type="password" autocomplete="new-password" placeholder="কমপক্ষে ১২ অক্ষর" minlength="12" required><button type="button" data-password-toggle>দেখুন</button></span></label><label>পাসওয়ার্ড নিশ্চিত করুন<span class="password-field"><input name="password_confirm" type="password" autocomplete="new-password" placeholder="নতুন পাসওয়ার্ড আবার লিখুন" minlength="12" required><button type="button" data-password-toggle>দেখুন</button></span></label><button class="auth-primary" type="submit">পাসওয়ার্ড পরিবর্তন করুন</button></form></section>{{end}}
+
+{{define "reset-password-invalid"}}<section class="auth-form-wrap"><span class="auth-kicker">অ্যাকাউন্ট পুনরুদ্ধার</span><h1>রিসেট লিংকটি কার্যকর নয়</h1><p class="auth-lead">লিংকটি মেয়াদোত্তীর্ণ, আগে ব্যবহার করা হয়েছে অথবা সঠিক নয়। নতুন নির্দেশনা চাইতে পারেন।</p><p class="auth-switch"><a href="/forgot-password">নতুন রিসেট লিংক চান</a></p></section>{{end}}
+
+{{define "dashboard"}}<section class="dashboard shell"><h1>স্বাগতম, {{.FullName}}</h1><p>আপনার আইন অন্বেশন অ্যাকাউন্ট ও নিরাপত্তা ব্যবস্থাপনা করুন।</p><div class="dashboard-grid"><section><h2>অ্যাকাউন্ট</h2><p>সদস্য ভূমিকা: {{range .Roles}}{{.}} {{end}}</p><a href="/dashboard/profile">প্রোফাইল পরিচালনা</a></section><section><h2>দ্রুত নেভিগেশন</h2><a href="/dashboard/profile">আমার প্রোফাইল</a><a href="/dashboard/security">অ্যাকাউন্ট নিরাপত্তা</a><a href="/dashboard/sessions">সক্রিয় সেশন</a></section></div><form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{.CSRFToken}}"><button class="auth-secondary">লগআউট</button></form></section>{{end}}
+
+{{define "protected-foundation"}}<section class="dashboard shell"><h1>{{.Title}}</h1><div class="auth-card"><p>এই অ্যাকাউন্ট অংশটি পরবর্তী পর্যায়ে সম্পন্ন হবে।</p><a href="/dashboard">ড্যাশবোর্ডে ফিরুন</a></div></section>{{end}}
+
+{{define "profile-page"}}<section class="dashboard shell account-shell"><span class="auth-kicker">ব্যক্তিগত তথ্য</span><h1>আমার প্রোফাইল</h1><p>আপনার পেশাগত পরিচিতি ও যোগাযোগের তথ্য হালনাগাদ করুন।</p><form class="auth-form account-form" method="post" action="/dashboard/profile"><input type="hidden" name="csrf_token" value="{{.CSRFToken}}"><label>পূর্ণ নাম<input name="full_name" value="{{.FullName}}" autocomplete="name" required></label><label>ইমেইল ঠিকানা<input type="email" value="{{.Email}}" disabled><small>ইমেইল পরিবর্তনের জন্য নতুন ঠিকানা যাচাই প্রয়োজন।</small></label><div class="auth-form-grid"><label>প্রোফাইল ছবির URL<input name="profile_image" type="url" value="{{.ProfileImage}}" placeholder="https://example.com/image.jpg"></label><label>মোবাইল নম্বর<input name="phone" type="tel" value="{{.Phone}}"></label></div><div class="auth-form-grid"><label>পেশা<input name="profession" value="{{.Profession}}"></label><label>প্রতিষ্ঠান<input name="institution" value="{{.Institution}}"></label></div><div class="auth-form-grid"><label>বিভাগ<input name="department" value="{{.Department}}"></label><label>ব্যক্তিগত ওয়েবসাইট<input name="website" type="url" value="{{.Website}}" placeholder="https://"></label></div><label>ORCID iD<input name="orcid" value="{{.ORCID}}" placeholder="0000-0000-0000-0000"></label><label>সংক্ষিপ্ত পরিচিতি<textarea name="biography" rows="4" maxlength="2000">{{.Biography}}</textarea></label><button class="auth-primary">পরিবর্তন সংরক্ষণ করুন</button></form><section class="auth-card email-change-card"><h2>ইমেইল ঠিকানা পরিবর্তন</h2>{{if .EmailChangePending}}<p>নতুন ঠিকানায় পাঠানো ৮ অক্ষরের কোডটি লিখুন।</p><form class="auth-form" method="post" action="/dashboard/email/verify"><input type="hidden" name="csrf_token" value="{{.CSRFToken}}"><label>যাচাইকরণ কোড<input name="code" maxlength="8" minlength="8" autocomplete="one-time-code" placeholder="৮ অক্ষরের কোড" required></label><button class="auth-primary">নতুন ইমেইল যাচাই করুন</button></form>{{else}}<p>নতুন ঠিকানায় যাচাইকরণ কোড পাঠানো হবে; যাচাই না হওয়া পর্যন্ত বর্তমান ইমেইল অপরিবর্তিত থাকবে।</p><form class="auth-form" method="post" action="/dashboard/email/change"><input type="hidden" name="csrf_token" value="{{.CSRFToken}}"><label>নতুন ইমেইল ঠিকানা<input type="email" name="new_email" autocomplete="email" placeholder="নতুন ইমেইল ঠিকানা" required></label><button class="auth-secondary">যাচাইকরণ কোড পাঠান</button></form>{{end}}</section><p><a href="/dashboard">ড্যাশবোর্ডে ফিরুন</a></p></section>{{end}}
+
+{{define "security-page"}}<section class="dashboard shell account-shell"><span class="auth-kicker">অ্যাকাউন্ট নিয়ন্ত্রণ</span><h1>অ্যাকাউন্ট নিরাপত্তা</h1><p>পাসওয়ার্ড, সংযুক্ত অ্যাকাউন্ট ও সক্রিয় সেশন পর্যালোচনা করুন।</p><div class="security-grid"><section class="auth-card"><h2>পাসওয়ার্ড ব্যবস্থাপনা</h2><p>শেষ পরিবর্তন: {{if .Query}}{{.Query}}{{else}}তথ্য নেই{{end}}</p><form class="auth-form" method="post" action="/dashboard/change-password"><input type="hidden" name="csrf_token" value="{{.CSRFToken}}"><label>বর্তমান পাসওয়ার্ড<span class="password-field"><input name="current_password" type="password" autocomplete="current-password" placeholder="বর্তমান পাসওয়ার্ড"></span></label><label>নতুন পাসওয়ার্ড<span class="password-field"><input name="password" type="password" autocomplete="new-password" placeholder="কমপক্ষে ১২ অক্ষর" minlength="12" required><button type="button" data-password-toggle>দেখুন</button></span></label><label>নতুন পাসওয়ার্ড নিশ্চিত করুন<input name="password_confirm" type="password" autocomplete="new-password" placeholder="নতুন পাসওয়ার্ড আবার লিখুন" minlength="12" required></label><button class="auth-primary">পাসওয়ার্ড পরিবর্তন করুন</button></form></section><section class="auth-card"><h2>Google অ্যাকাউন্ট</h2>{{if .GoogleConnected}}<p>সংযুক্ত: {{.GoogleEmail}}</p><form method="post" action="/dashboard/security/google/disconnect"><input type="hidden" name="csrf_token" value="{{.CSRFToken}}"><button class="auth-secondary">Google সংযোগ বিচ্ছিন্ন করুন</button></form>{{else}}<p>কোনো Google পরিচয় যুক্ত নেই।</p><a class="auth-primary button-link" href="/dashboard/security/google/connect">Google অ্যাকাউন্ট সংযুক্ত করুন</a>{{end}}<p><a href="/dashboard/sessions">সক্রিয় সেশন দেখুন</a></p></section></div><section class="auth-card security-activity"><h2>সাম্প্রতিক নিরাপত্তা কার্যক্রম</h2><div id="security-activity" data-activity-url="/api/v1/account/security/activity">নিরাপত্তা কার্যক্রম লোড হচ্ছে…</div></section><section class="auth-card"><h2>অন্যান্য ডিভাইস</h2><p>বর্তমান ডিভাইস বাদে অন্য সব সক্রিয় সেশন থেকে বেরিয়ে যান।</p><form method="post" action="/dashboard/logout-others"><input type="hidden" name="csrf_token" value="{{.CSRFToken}}"><button class="auth-secondary">অন্যান্য ডিভাইস থেকে লগআউট</button></form><form method="post" action="/logout-all" data-confirm="সব ডিভাইস থেকে লগআউট করবেন?"><input type="hidden" name="csrf_token" value="{{.CSRFToken}}"><button class="auth-secondary">সব ডিভাইস থেকে লগআউট</button></form></section></section>{{end}}
+
+{{define "sessions-page"}}<section class="dashboard shell account-shell"><span class="auth-kicker">সেশন নিয়ন্ত্রণ</span><h1>সক্রিয় সেশন</h1><p>আপনার অ্যাকাউন্টে বর্তমানে প্রবেশ করা ডিভাইসগুলো দেখুন এবং অচেনা সেশন বাতিল করুন।</p><div class="auth-card" id="active-sessions" data-sessions-url="/api/v1/account/sessions">সক্রিয় সেশন লোড হচ্ছে…</div><form method="post" action="/dashboard/logout-others"><input type="hidden" name="csrf_token" value="{{.CSRFToken}}"><button class="auth-secondary">অন্যান্য ডিভাইস থেকে লগআউট</button></form><p><a href="/dashboard/security">নিরাপত্তা সেটিংসে ফিরুন</a></p></section>{{end}}

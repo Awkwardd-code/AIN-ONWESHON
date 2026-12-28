@@ -1,0 +1,98 @@
+{{define "base"}}<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}} — আইন অন্বেশন</title><meta name="description" content="{{.Description}}">
+<link rel="icon" type="image/svg+xml" href="/static/images/ain-onweshon-logo.svg">
+<link rel="shortcut icon" type="image/svg+xml" href="/static/images/ain-onweshon-logo.svg">
+<meta name="theme-color" content="#103c32">
+<meta name="csrf-token" content="{{.CSRFToken}}">
+<meta property="og:title" content="{{.Title}}"><meta property="og:description" content="{{.Description}}"><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/site.css">
+<script defer src="/static/js/site.js"></script>
+<script defer src="https://unpkg.com/alpinejs@3.14.8/dist/cdn.min.js"></script>
+</head>
+<body>
+<header class="site-header" x-data="{open:false,topics:false}" @mouseleave="topics=false">
+  <div class="topbar">
+    <a class="brand" href="/" aria-label="আইন অন্বেশন হোম"><img src="/static/images/ain-onweshon-logo.svg" alt="" class="brand-logo"><span><strong>আইন অন্বেশন</strong><small>আইডিয়া · বিচার · সমাজ</small></span></a>
+    <nav class="main-nav" :class="open ? 'is-open' : ''" aria-label="প্রধান নেভিগেশন">
+      <a href="/" @click="open=false" {{if eq .Active "হোম"}}class="active"{{end}}>হোম</a>
+      <a href="/articles" @click="open=false" {{if eq .Active "প্রবন্ধ"}}class="active"{{end}}>প্রবন্ধ</a>
+      <a href="/research" @click="open=false" {{if eq .Active "গবেষণা"}}class="active"{{end}}>গবেষণা</a>
+      <a href="/authors" @click="open=false" {{if eq .Active "লেখক"}}class="active"{{end}}>লেখক</a>
+      <div class="topics-menu" @mouseenter="topics=true">
+        <a href="/topics" @click="open=false" {{if eq .Active "বিষয়সমূহ"}}class="active"{{end}} @focus="topics=true" @keydown.escape="topics=false">বিষয়সমূহ</a>
+      </div>
+      <a href="/community" @click="open=false" {{if eq .Active "পাঠকসমাজ"}}class="active"{{end}}>পাঠকসমাজ</a>
+      <a href="/about" @click="open=false" {{if eq .Active "আমাদের সম্পর্কে"}}class="active"{{end}}>আমাদের সম্পর্কে</a>
+    </nav>
+    <div class="header-actions">
+      <a class="submit-link pale" href="/guidelines">পাণ্ডুলিপি জমা দিন</a>
+      <a class="submit-link" href="/reviewer">পর্যালোচক হিসেবে যোগ দিন</a>
+      <button class="menu-button" @click="open=!open" :aria-expanded="open" aria-label="মেনু">☰</button>
+    </div>
+  </div>
+  <div class="topics-dropdown" x-show="topics" x-cloak
+       x-transition:enter="topics-enter"
+       x-transition:enter-start="topics-enter-start"
+       x-transition:enter-end="topics-enter-end"
+       x-transition:leave="topics-leave"
+       x-transition:leave-start="topics-leave-start"
+       x-transition:leave-end="topics-leave-end"
+       @mouseenter="topics=true" @keydown.escape.window="topics=false">
+    <div class="topics-dropdown-inner">
+      <div class="topics-dropdown-head"><h2>আইনক্ষেত্র অনুযায়ী বিষয় দেখুন</h2><a href="/topics">সব বিষয় দেখুন →</a></div>
+      <div class="topics-columns">
+        <div><a href="/topics/constitution-state">সাংবিধানিক আইন</a><a href="/topics/criminal-law">ফৌজদারি আইন</a><a href="/topics/civil-law">দেওয়ানি আইন</a><a href="/topics/law-justice">প্রশাসনিক আইন</a></div>
+        <div><a href="/topics/human-rights">কর্পোরেট ও বাণিজ্যিক আইন</a><a href="/topics/international-law">মানবাধিকার</a><a href="/topics/international-law">আন্তর্জাতিক আইন</a><a href="/topics/law-justice">পরিবার আইন</a></div>
+        <div><a href="/topics/environment-law">পরিবেশ আইন</a><a href="/topics/digital-law">ডিজিটাল আইন</a><a href="/topics/ai-technology">কৃত্রিম বুদ্ধিমত্তা ও প্রযুক্তি আইন</a><a href="/topics/international-law">বুদ্ধিজীবী সম্পত্তি</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+{{if eq .TemplateName "home"}}{{template "home" .}}
+{{else if eq .TemplateName "articles"}}{{template "articles" .}}
+{{else if eq .TemplateName "article-detail"}}{{template "article-detail" .}}
+{{else if eq .TemplateName "research"}}{{template "research" .}}
+{{else if eq .TemplateName "research-detail"}}{{template "research-detail" .}}
+{{else if eq .TemplateName "authors"}}{{template "authors" .}}
+{{else if eq .TemplateName "author-profile"}}{{template "author-profile" .}}
+{{else if eq .TemplateName "topics"}}{{template "topics" .}}
+{{else if eq .TemplateName "topic-detail"}}{{template "topic-detail" .}}
+{{else if eq .TemplateName "community"}}{{template "community" .}}
+{{else if eq .TemplateName "search"}}{{template "search" .}}
+{{else if eq .TemplateName "about"}}{{template "about" .}}
+{{else if eq .TemplateName "contact"}}{{template "contact" .}}
+{{else if eq .TemplateName "faq"}}{{template "faq" .}}
+{{else if eq .TemplateName "guidelines"}}{{template "guidelines" .}}
+{{else if eq .TemplateName "editorial-policy"}}{{template "editorial-policy" .}}
+{{else if eq .TemplateName "privacy-policy"}}{{template "privacy-policy" .}}
+{{else if eq .TemplateName "terms"}}{{template "terms" .}}
+{{else if eq .TemplateName "security"}}{{template "security" .}}
+{{else if eq .TemplateName "login"}}{{template "login" .}}
+{{else if eq .TemplateName "register"}}{{template "register" .}}
+{{else if eq .TemplateName "verify-email"}}{{template "verify-email" .}}
+{{else if eq .TemplateName "dashboard"}}{{template "dashboard" .}}
+{{else if eq .TemplateName "profile-page"}}{{template "profile-page" .}}
+{{else if eq .TemplateName "security-page"}}{{template "security-page" .}}
+{{else if eq .TemplateName "sessions-page"}}{{template "sessions-page" .}}
+{{else if eq .TemplateName "forgot-password"}}{{template "forgot-password" .}}
+{{else if eq .TemplateName "reset-password"}}{{template "reset-password" .}}
+{{else if eq .TemplateName "protected-foundation"}}{{template "protected-foundation" .}}
+{{else if eq .TemplateName "article-list"}}{{template "article-list" .}}
+{{else if eq .TemplateName "article-editor"}}{{template "article-editor" .}}
+{{else if eq .TemplateName "notfound"}}{{template "notfound" .}}
+{{else}}{{template "generic" .}}{{end}}
+</main>
+<footer class="footer"><div class="footer-grid">
+<section><a class="brand footer-brand" href="/"><img src="/static/images/ain-onweshon-logo.svg" alt="" class="brand-logo"><span><strong>আইন অন্বেশন</strong></span></a><p>আইন, জনস্বার্থ, স্বাধীন চিন্তা, গবেষণা এবং জ্ঞানভিত্তিক আলোচনার একটি স্বাধীন বাংলা প্রকাশনা প্ল্যাটফর্ম।</p><div class="social-links" aria-label="সামাজিক যোগাযোগ"><a href="#" aria-label="লিংকডইন">in</a><a href="#" aria-label="টুইটার">X</a><a href="#" aria-label="ই-মেইল">@</a></div></section>
+<section><h3>দ্রুত লিংক</h3><a href="/">হোম</a><a href="/articles">প্রবন্ধ</a><a href="/research">গবেষণা</a><a href="/authors">লেখক</a><a href="/topics">বিষয়সমূহ</a><a href="/community">পাঠকসমাজ</a></section>
+<section><h3>রিসোর্স</h3><a href="/about">আমাদের সম্পর্কে</a><a href="/faq">সাধারণ জিজ্ঞাসা</a><a href="/guidelines">লেখার নির্দেশিকা</a><a href="/editorial-policy">সম্পাদকীয় নীতিমালা</a><a href="/security">নিরাপত্তা</a><a href="/privacy-policy">গোপনীয়তা নীতি</a><a href="/terms">ব্যবহারের শর্তাবলি</a></section>
+<section><h3>যোগাযোগ</h3><a href="/contact">আমাদের বার্তা পাঠান</a><a href="/contact">প্রশ্ন ও মতামত</a><a href="/contact">সহযোগিতা</a><a href="/guidelines">লেখক সহায়তা</a></section>
+<section class="footer-newsletter"><h3>নিউজলেটার</h3><p>নতুন প্রকাশনার আপডেট পান।</p><form class="newsletter" data-demo-form><label class="sr-only" for="newsletter-email">ই-মেইল ঠিকানা</label><input id="newsletter-email" name="email" type="email" autocomplete="email" required placeholder="আপনার ই-মেইল"><button type="submit">যোগ দিন</button></form><p class="form-note" aria-live="polite"></p></section>
+</div><div class="footer-bottom"><span>© ২০২৬ আইন অন্বেশন। সর্বস্বত্ব সংরক্ষিত।</span><span><a href="/privacy-policy">গোপনীয়তা নীতি</a> · <a href="/terms">ব্যবহারের শর্তাবলি</a> · <a href="/contact">যোগাযোগ</a></span></div></footer>
+</body></html>{{end}}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">ডিজিটাল সাক্ষ্যের যাচাই</title>
+  <desc id="desc">একটি কাগজপত্র, যাচাই চিহ্ন এবং ডিজিটাল প্রমাণের শৈল্পিক চিত্র</desc>
+  <rect width="960" height="520" fill="#25263a"/>
+  <circle cx="790" cy="75" r="150" fill="#2d3045" opacity=".55"/>
+  <circle cx="160" cy="470" r="190" fill="#1d2033" opacity=".7"/>
+  <g transform="translate(255 72)">
+    <path d="M80 18h260l105 105v267H80z" fill="#f8f7f1"/>
+    <path d="M340 18v105h105" fill="#d8d8cf"/>
+    <path d="M340 123h105L340 18z" fill="#e9e9e2"/>
+    <path d="M130 174h170M130 226h220M130 278h170M130 330h115" fill="none" stroke="#bd9151" stroke-width="15" stroke-linecap="round"/>
+    <path d="M130 174h170" stroke="#c6a45c" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="378" cy="330" r="77" fill="#1c5547"/>
+    <path d="M340 330l27 28 57-67" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M0 470h960" stroke="#181a2b" stroke-width="12"/>
+</svg>

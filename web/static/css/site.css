@@ -1,0 +1,499 @@
+:root{--green:#103c32;--green2:#1c5547;--gold:#c6a45c;--ivory:#f8f7f1;--charcoal:#26332f;--sage:#e8ece8;--muted:#78827e}
+/* All enabled interactive controls use the pointer cursor. */
+a[href],
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+select,
+summary,
+[role="button"] {
+  cursor: pointer;
+}
+a[href]:hover,
+button:not(:disabled):hover,
+input[type="button"]:not(:disabled):hover,
+input[type="submit"]:not(:disabled):hover,
+input[type="reset"]:not(:disabled):hover,
+select:not(:disabled):hover,
+summary:hover,
+[role="button"]:not([aria-disabled="true"]):hover {
+  cursor: pointer;
+}
+button:disabled,
+input:disabled,
+select:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--charcoal);font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}.shell{max-width:1180px;margin-inline:auto;padding-inline:24px}.site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid #dedfdc}.topbar{max-width:1180px;height:82px;margin:auto;padding:0 24px;display:flex;align-items:center;gap:24px}.brand{display:flex;align-items:center;gap:10px;min-width:190px}.brand strong{display:block;font-family:"Noto Serif Bengali",serif;font-size:22px;color:var(--green);line-height:1}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.brand-mark{width:44px;height:44px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--green);font-family:"Noto Serif Bengali";font-size:14px}.main-nav{display:flex;justify-content:center;gap:18px;flex:1}.main-nav a{font-size:15px;padding:29px 0 25px;border-bottom:3px solid transparent}.main-nav a.active,.main-nav a:hover{color:var(--green);border-color:var(--gold)}.header-actions{display:flex;align-items:center;gap:10px}.icon-link{font-size:25px}.submit-link,.header-actions button{background:var(--green);color:white;border:0;padding:9px 12px;font-family:inherit}.menu-button{display:none}.demo-note{text-align:center;background:var(--sage);color:var(--green);font-size:13px;padding:6px}.home-grid{display:grid;grid-template-columns:1.55fr .9fr 1fr;gap:26px;padding-top:28px;padding-bottom:34px}.lead-story{border-bottom:1px solid #ddd}.lead-story img{aspect-ratio:16/10;width:100%;object-fit:cover}.story-body{padding:18px 0}.category{color:var(--green2);font-family:"Noto Sans Bengali";font-weight:600;font-size:12px;text-transform:none}.story-body h1,.editor-pick h3,.mini-story h3{font-family:"Noto Serif Bengali",serif}.story-body h1{font-size:38px;line-height:1.28;margin:8px 0}.story-body p{font-size:18px;line-height:1.7}.meta{color:var(--muted);font-size:12px}.read-more{display:inline-block;color:var(--green);font-weight:600;margin-top:12px}.section-heading{border-top:3px solid var(--green);padding-top:8px;margin-bottom:12px;display:flex;justify-content:space-between}.section-heading h2{font-family:"Noto Serif Bengali";font-size:25px;margin:0}.section-heading.gold{border-color:var(--gold)}.mini-story{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid #ddd}.mini-story img{width:92px;height:72px;object-fit:cover}.mini-story h3{font-size:17px;line-height:1.35;margin:4px 0}.editor-pick img{width:100%;aspect-ratio:16/9;object-fit:cover}.editor-pick h3{font-size:22px;line-height:1.35;margin:7px 0}.editor-pick p{font-size:15px}.editors-column ul{padding-left:18px}.editors-column li{padding:8px 0;border-bottom:1px solid #ddd}.publication-sections{padding-top:20px;padding-bottom:45px}.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.article-card{border:1px solid #dfdfd9;padding:22px;min-height:180px}.article-card h3{font-family:"Noto Serif Bengali";font-size:22px}.topic-band{padding-bottom:50px}.topic-band h2{font-family:"Noto Serif Bengali";font-size:28px}.topic-band div{display:flex;flex-wrap:wrap;gap:10px}.topic-band a{border:1px solid #ccd4cf;padding:9px 14px;color:var(--green)}.footer{background:var(--green);color:#fff;padding:45px 24px 18px}.footer-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.7fr repeat(4,1fr);gap:30px}.footer-brand strong{color:#fff}.footer h3{color:#fff;font-family:"Noto Serif Bengali";font-size:18px}.footer section a{display:block;margin:7px 0}.footer p{font-size:14px;line-height:1.6}.newsletter{display:flex}.newsletter input{min-width:0;width:100%;border:0;padding:10px}.newsletter button{background:var(--gold);border:0;padding:10px;color:var(--green);font-family:inherit}.footer-bottom{max-width:1180px;margin:30px auto 0;padding-top:15px;border-top:1px solid rgba(255,255,255,.25);display:flex;justify-content:space-between;font-size:13px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.page-shell{min-height:55vh;padding-top:55px;padding-bottom:70px}.page-shell h1{font-family:"Noto Serif Bengali";color:var(--green);font-size:40px}.breadcrumb{color:var(--muted)}.placeholder-panel{border-left:4px solid var(--gold);background:var(--ivory);padding:28px}.error-page{text-align:center}.error-page>span{font-family:"Noto Serif Bengali";font-size:90px;color:var(--gold)}
+@media(max-width:900px){.topbar{height:auto;min-height:72px}.main-nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;padding:15px 24px;box-shadow:0 8px 20px #0002}.main-nav.is-open{display:grid}.main-nav a{padding:8px;border:0}.menu-button{display:block}.header-actions .submit-link{display:none}.home-grid{grid-template-columns:1fr 1fr}.lead-story{grid-column:1/-1}.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.topbar{padding-inline:16px}.brand{min-width:0}.brand small{display:none}.brand strong{font-size:19px}.home-grid{grid-template-columns:1fr;padding-inline:16px}.lead-story{grid-column:auto}.story-body h1{font-size:30px}.card-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.footer-bottom{display:block}.footer-bottom span{display:block;margin-top:8px}.shell{padding-inline:16px}}
+
+/* Public website components */
+.icon-link{background:none;border:0;color:var(--green);cursor:pointer}.submit-link.pale{background:var(--sage);color:var(--green)}.search-overlay{background:#fff;border-top:1px solid #e2e6e2;box-shadow:0 12px 25px #26332f22}.search-overlay form{max-width:1180px;margin:auto;padding:14px 24px;display:flex;gap:8px}.search-overlay input{flex:1;border:1px solid #ccd4cf;padding:11px}.search-overlay button{border:0;background:var(--green);color:#fff;padding:10px 18px}.research-band,.newsletter-band{background:var(--ivory);padding:38px 0}.research-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}.research-grid article{border-top:3px solid var(--gold);background:#fff;padding:24px}.research-grid h3,.opinion-band h3{font-family:"Noto Serif Bengali";font-size:22px}.topic-band div{margin-top:18px}.authors-band{padding-top:35px;padding-bottom:35px}.author-grid,.author-directory{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.author-card{text-align:center;border:1px solid #e2e6e2;padding:18px}.author-card img{width:110px;height:110px;object-fit:cover;border-radius:50%;margin:auto}.community-cta{background:var(--sage);padding:32px 24px!important;margin-top:30px;margin-bottom:35px;display:flex;align-items:center;justify-content:space-between}.community-cta h2{font-family:"Noto Serif Bengali";font-size:30px;margin:5px 0}.newsletter-band form{display:flex;gap:10px;align-items:center}.newsletter-band input[type=email]{padding:11px;width:300px}.newsletter-band button{background:var(--green);color:#fff;border:0;padding:12px}.newsletter-mini form{display:flex}.newsletter-mini input{min-width:0}.page-header{margin-bottom:28px}.archive-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(220px,1fr);gap:34px}.archive-feature{display:grid;grid-template-columns:1fr 1fr;gap:22px;border-bottom:1px solid #ddd;padding-bottom:25px}.archive-feature img{height:260px;width:100%;object-fit:cover}.archive-feature h2{font-family:"Noto Serif Bengali";font-size:28px}.filter-bar{background:var(--ivory);padding:14px;margin:20px 0}.filter-bar form{display:flex;gap:16px}.filter-bar select,.filter-bar button{padding:8px}.horizontal-card{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid #ddd}.horizontal-card img{width:180px;height:130px;object-fit:cover}.horizontal-card h3{font-family:"Noto Serif Bengali";font-size:22px}.archive-sidebar section{border-top:2px solid var(--green);padding:12px 0 20px}.archive-sidebar section a{display:block;margin:8px 0}.pagination{display:flex;gap:8px;padding:25px 0}.pagination a{border:1px solid #ddd;padding:7px 12px}.pagination .current{background:var(--green);color:#fff}.article-detail{padding-top:45px}.article-detail header{max-width:820px}.article-detail h1{font-family:"Noto Serif Bengali";font-size:43px;line-height:1.25}.subtitle{font-size:20px}.article-byline{display:flex;gap:12px;align-items:center}.article-byline img{width:50px;height:50px;border-radius:50%;object-fit:cover}.article-byline span{display:block;color:var(--muted)}.reading-tools{display:flex;gap:8px;margin:18px 0}.reading-tools button{border:1px solid #ccd4cf;background:#fff;padding:7px}.article-cover{margin:20px 0}.article-cover img{width:100%;aspect-ratio:16/7;object-fit:cover}.article-cover figcaption{color:var(--muted);font-size:13px}.reading-layout{display:grid;grid-template-columns:170px minmax(0,720px) 210px;gap:30px;align-items:start}.toc,.related-side{position:sticky;top:105px}.toc a,.related-side a{display:block;margin:10px 0}.article-body{font-family:"Hind Siliguri";line-height:1.85}.article-body h2,.article-body h3{font-family:"Noto Serif Bengali";color:var(--green)}.article-body blockquote{border-left:4px solid var(--gold);margin:24px 0;padding:12px 20px;background:var(--ivory);font-family:"Noto Serif Bengali"}.author-box{max-width:720px;margin-left:200px;background:var(--ivory);display:flex;gap:20px;padding:25px}.author-box img{width:90px;height:90px;border-radius:50%;object-fit:cover}.comments{max-width:720px;margin:35px 0 35px 200px}.comments form{display:grid;gap:8px}.comments textarea,.contact-form textarea{min-height:120px}.research-feature{display:grid;grid-template-columns:1fr 1fr;gap:25px;background:var(--ivory);padding:25px;margin-bottom:25px}.research-feature img{height:280px;width:100%;object-fit:cover}.scholar header{max-width:850px}.scholar h1{font-family:"Noto Serif Bengali";font-size:42px}.scholar section{max-width:800px}.profile-head{display:flex;gap:25px;align-items:center}.profile-head img{width:180px;height:180px;border-radius:50%;object-fit:cover}.profile-head h1{margin:0}.author-directory{grid-template-columns:repeat(3,1fr)}.topic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.topic-card{border:1px solid #e2e6e2}.topic-card img{width:100%;height:130px;object-fit:cover}.topic-card h2,.topic-card p{margin:12px}.community-actions{display:flex;gap:12px;margin-bottom:30px}.discussion-list article{border-bottom:1px solid #ddd;padding:15px 0}.global-search{display:flex;gap:8px}.global-search input{flex:1;padding:12px}.search-results article{border-bottom:1px solid #ddd;padding:18px 0}.empty-state{background:var(--ivory);padding:35px;text-align:center}.document-page section{max-width:850px;border-top:1px solid #ddd;padding:18px 0}.document-page h1{font-size:42px}.lead{max-width:850px;font-size:20px}.policy-note{background:var(--ivory);padding:15px}.contact-layout{display:grid;grid-template-columns:2fr 1fr;gap:35px}.contact-form{display:grid;gap:14px}.contact-form label{display:grid;gap:5px}.contact-form input,.contact-form textarea{padding:10px}.faq-item{border-bottom:1px solid #ddd}.faq-item button{width:100%;display:flex;justify-content:space-between;border:0;background:#fff;padding:18px 0;font:600 18px "Hind Siliguri";text-align:right}.faq-item div{padding:0 0 18px}.form-note{display:block;color:var(--muted)}
+@media(max-width:1100px){.topbar{gap:12px}.main-nav{gap:10px}.header-actions .submit-link:last-of-type{display:none}.home-grid{grid-template-columns:1.35fr 1fr}.editors-column{grid-column:1/-1}.reading-layout{grid-template-columns:140px minmax(0,720px)}.related-side{display:none}.author-box,.comments{margin-left:170px}.author-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.topbar{height:72px}.main-nav{display:none}.main-nav.is-open{display:grid}.header-actions .submit-link{display:none}.home-grid{grid-template-columns:1fr 1fr}.lead-story{grid-column:1/-1}.footer-grid{grid-template-columns:repeat(2,1fr)}.archive-layout,.contact-layout{grid-template-columns:1fr}.reading-layout{grid-template-columns:1fr}.toc{display:none}.author-box,.comments{margin-left:0}.topic-grid{grid-template-columns:repeat(2,1fr)}.author-directory{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.topbar{padding-inline:12px}.brand strong{font-size:18px}.brand small{display:none}.header-actions{gap:3px}.search-overlay form{padding:10px}.home-grid{grid-template-columns:1fr}.lead-story{grid-column:auto}.story-body h1,.article-detail h1,.scholar h1{font-size:30px}.card-grid,.research-grid,.topic-grid,.author-directory,.author-grid{grid-template-columns:1fr}.mini-story{grid-template-columns:78px 1fr}.mini-story img{width:78px}.archive-feature,.horizontal-card,.research-feature{grid-template-columns:1fr}.horizontal-card img{width:100%;height:180px}.filter-bar form{display:grid}.community-cta{display:block}.newsletter-band form,.global-search{display:grid}.newsletter-band input[type=email]{width:100%}.profile-head{display:block}.footer-grid{grid-template-columns:1fr}.footer-bottom{display:block}.footer-bottom span{display:block;margin-top:8px}.shell{padding-inline:16px}.article-detail{padding-top:25px}.reading-tools{flex-wrap:wrap}.page-shell h1{font-size:32px}}
+
+.auth-page{min-height:70vh;background:var(--ivory);display:grid;place-items:center;padding:50px 20px}.auth-card{width:min(520px,100%);background:#fff;border-top:4px solid var(--gold);padding:38px}.auth-card h1{font-family:"Noto Serif Bengali";color:var(--green);margin-top:0}.auth-card form{display:grid;gap:14px}.auth-card label{display:grid;gap:5px}.auth-card input{padding:11px;border:1px solid #ccd4cf}.auth-card .check{display:flex;align-items:center}.auth-card button,.oauth-button{border:0;background:var(--green);color:#fff;padding:12px;text-align:center}.oauth-button{display:block;background:#fff;color:var(--green);border:1px solid var(--green);margin-top:10px}.auth-links{display:flex;justify-content:space-between;margin-top:18px}.dashboard{padding-top:45px;padding-bottom:60px}.dashboard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.dashboard-grid section{border:1px solid #e2e6e2;padding:20px}.dashboard-grid a{display:block;margin:8px 0}
+
+.author-workspace{padding-top:45px;padding-bottom:60px}.workspace-head{display:flex;justify-content:space-between}.workspace-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:25px 0}.workspace-stats article{border:1px solid #e2e6e2;padding:18px}.workspace-stats b{display:block;font-size:28px;color:var(--green)}.workspace-stats span{color:var(--muted)}.article-editor-layout{display:grid;grid-template-columns:220px minmax(0,1fr) 290px;min-height:calc(100vh - 82px);background:#f4f5f2}.editor-nav{background:#fff;border-left:0;border-right:1px solid #e2e6e2;padding:18px}.editor-nav a{display:block;padding:10px;border-right:3px solid transparent}.editor-nav a.active{color:var(--green);border-color:var(--gold);background:var(--ivory)}.editor-workspace{background:#fff;margin:18px;min-width:0}.editor-head{display:flex;justify-content:space-between;gap:15px;padding:18px;border-bottom:1px solid #e2e6e2}.editor-title{width:min(650px,60vw);border:0;font:700 28px "Noto Serif Bengali";outline:0}.editor-actions{display:flex;gap:7px}.editor-actions button,.tiptap-toolbar button{border:1px solid #ccd4cf;background:#fff;padding:8px;font-family:inherit}.editor-fields{display:grid;gap:8px;padding:18px}.editor-fields input,.editor-fields textarea,.editor-fields select{width:100%;border:1px solid #e2e6e2;padding:10px;font-family:inherit}.editor-fields textarea{min-height:70px}.tiptap-toolbar{display:flex;flex-wrap:wrap;gap:5px;padding:8px 18px;border-block:1px solid #e2e6e2}.tiptap-editor{min-height:480px;padding:30px 38px;font:19px/1.85 "Hind Siliguri";outline:none}.tiptap-editor:focus{background:#fff}.tiptap-editor table{border-collapse:collapse}.tiptap-editor td,.tiptap-editor th{border:1px solid #ccd4cf;padding:5px}.editor-settings{background:#fff;border-left:1px solid #e2e6e2;padding:18px}.editor-settings label{display:grid;gap:5px;margin:12px 0}.editor-settings input,.editor-settings select{padding:8px}.editor-workspace.is-fullscreen{position:fixed;inset:82px 0 0 0;z-index:30;margin:0;overflow:auto}
+@media(max-width:1100px){.article-editor-layout{grid-template-columns:190px minmax(0,1fr)}.editor-settings{display:none;position:fixed;right:0;top:82px;bottom:0;width:290px;z-index:35}.editor-settings.is-open{display:block}.editor-nav{display:none}}
+@media(max-width:620px){.article-editor-layout{display:block}.editor-workspace{margin:0}.editor-head{display:block}.editor-title{width:100%;font-size:22px}.editor-actions{margin-top:12px;flex-wrap:wrap}.tiptap-editor{padding:20px 16px}.workspace-head{display:block}.workspace-stats{grid-template-columns:repeat(2,1fr)}}
+
+/* Reference-style Bengali header */
+[x-cloak]{display:none!important}
+.site-header{height:82px;overflow:visible}
+.topbar{max-width:1440px;width:100%;height:82px;gap:20px}
+.brand{min-width:250px;gap:12px}
+.brand-logo{width:48px;height:48px;flex:none}
+.brand strong{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:22px;letter-spacing:-.2px}
+.brand small{font-family:"Noto Sans Bengali",sans-serif;font-size:9px;letter-spacing:1.1px;text-transform:uppercase;color:#78827e}
+.main-nav{gap:24px;white-space:nowrap}
+.main-nav>a,.topics-menu>a{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:16px;padding:31px 0 27px}
+.topics-menu{display:flex}
+.topics-menu>a{display:block}
+.header-actions{gap:9px;margin-left:auto}
+.header-actions .icon-link{width:38px;height:38px;padding:7px;display:grid;place-items:center;color:var(--green)}
+.header-actions .icon-link svg{width:22px;height:22px}
+.header-actions .submit-link{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:14px;font-weight:600;padding:11px 16px;border-radius:7px;white-space:nowrap}
+.header-actions .submit-link.pale{background:#fff;color:var(--green);border:1px solid #d9ded9}
+.topics-dropdown{position:absolute;top:82px;left:50%;transform:translateX(-50%);width:min(940px,calc(100vw - 48px));background:#fff;border:1px solid #dfe3df;border-top:0;box-shadow:0 18px 35px rgba(38,51,47,.18);z-index:19}
+.topics-dropdown-inner{padding:24px 32px 28px}
+.topics-dropdown-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dfe3df;padding-bottom:16px;margin-bottom:18px}
+.topics-dropdown-head h2{font:700 18px "Noto Sans Bengali","Hind Siliguri",sans-serif;margin:0}
+.topics-dropdown-head a{color:var(--green);font-size:14px;font-weight:600}
+.topics-columns{display:grid;grid-template-columns:repeat(3,1fr);gap:45px}
+.topics-columns div{display:grid;gap:12px}
+.topics-columns a{font:15px "Noto Sans Bengali","Hind Siliguri",sans-serif;color:#39453f}
+.topics-columns a:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.footer-brand .brand-logo{width:50px;height:50px}
+.footer-brand strong{color:#fff}
+@media(max-width:1250px){.topbar{padding-inline:18px}.brand{min-width:220px}.main-nav{gap:14px}.main-nav>a,.topics-menu>a{font-size:15px}.header-actions .submit-link.pale{display:none}}
+@media(max-width:1050px){.header-actions .submit-link:last-of-type{display:none}.brand{min-width:210px}.main-nav{gap:11px}}
+@media(max-width:900px){
+  .site-header{height:72px}.topbar{height:72px}
+  .brand{min-width:0}.brand-logo{width:43px;height:43px}.brand strong{font-size:19px}.brand small{display:none}
+  .main-nav{top:72px!important;display:none;gap:0;padding:12px 20px 18px!important}.main-nav.is-open{display:grid}.main-nav>a,.topics-menu>a{padding:11px 0!important;border-bottom:0}
+  .topics-menu{display:block}.topics-dropdown{display:none!important}.header-actions{gap:4px}.header-actions .submit-link{display:none}.menu-button{display:block!important}
+}
+@media(max-width:620px){.topbar{padding-inline:12px}.brand strong{font-size:18px}.brand-logo{width:40px;height:40px}.header-actions .icon-link{width:34px;height:34px}}
+@media(max-width:900px){
+  .main-nav>a::after,.topics-menu>a::after{bottom:2px;width:42px}
+}
+
+/* Smooth topic navigation transition */
+.topics-enter,
+.topics-leave {
+  transition-property: opacity, transform;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(.2,.75,.25,1);
+  transform-origin: top center;
+  will-change: opacity, transform;
+}
+.topics-enter-start,
+.topics-leave-end {
+  opacity: 0;
+  transform: translate(-50%, -10px) scale(.985);
+}
+.topics-enter-end,
+.topics-leave-start {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+.topics-dropdown a {
+  transition: color 160ms ease, transform 160ms ease;
+}
+.topics-dropdown a:hover {
+  color: var(--green);
+  transform: translateX(3px);
+}
+.main-nav>a,
+.topics-menu>a {
+  position: relative;
+  border: 0;
+  transition: color 160ms ease;
+}
+.main-nav>a::after,
+.topics-menu>a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 17px;
+  width: 54px;
+  height: 3px;
+  background: var(--gold);
+  transform: translate(-50%, 5px) scaleX(.35);
+  opacity: 0;
+  transition: transform 180ms cubic-bezier(.2,.75,.25,1), opacity 180ms ease;
+}
+.main-nav>a:hover::after,
+.main-nav>a.active::after,
+.topics-menu>a:hover::after,
+.topics-menu>a.active::after {
+  transform: translate(-50%, 0) scaleX(1);
+  opacity: 1;
+}
+.main-nav a.active,
+.main-nav a:hover,
+.topics-menu>a.active,
+.topics-menu>a:hover {
+  color: var(--green);
+  border: 0;
+}
+@media(prefers-reduced-motion:reduce){
+  .topics-enter,.topics-leave,.topics-dropdown a,.main-nav>a,.topics-menu>a,.main-nav>a::after,.topics-menu>a::after{transition:none!important}
+}
+
+/* Editorial homepage: reference-inspired three-column composition */
+.home-grid.shell{max-width:1400px;grid-template-columns:minmax(0,1.72fr) minmax(260px,.92fr) minmax(270px,1fr);gap:34px;padding-top:26px;padding-bottom:40px}
+.home-grid .lead-story img{width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:3px}
+.home-grid .story-body{padding-top:17px}
+.home-grid .story-body h1{font-family:"Noto Serif Bengali",serif;font-size:38px;line-height:1.28;margin:8px 0 10px}
+.home-grid .story-body p{font-size:16px;line-height:1.65;max-width:680px}
+.home-grid .section-heading{align-items:baseline}
+.home-grid .section-heading h2{font-family:"Noto Serif Bengali",serif;font-size:23px}
+.home-grid .section-heading a{font-size:12px;color:var(--green2);font-weight:600}
+.latest-column .mini-story{grid-template-columns:68px 1fr;gap:10px;padding:10px 0}
+.latest-column .mini-story img{width:68px;height:68px;object-fit:cover;border-radius:2px}
+.latest-column .mini-story h3{font-family:"Noto Serif Bengali",serif;font-size:15px;line-height:1.35;margin:3px 0 0}
+.editors-column .editor-pick img{aspect-ratio:16/9;object-fit:cover;border-radius:3px}
+.editors-column .editor-pick h3{font-family:"Noto Serif Bengali",serif;font-size:25px;line-height:1.27;margin:7px 0}
+.editors-column .editor-pick p{font-size:14px;line-height:1.55}
+.editor-mini-list{border-top:1px solid #dedfdc;margin-top:16px}
+.editor-mini-list .mini-story{grid-template-columns:68px 1fr;gap:10px;padding:10px 0}
+.editor-mini-list .mini-story img{width:68px;height:68px;object-fit:cover;border-radius:2px}
+.editor-mini-list .mini-story h3{font-family:"Noto Serif Bengali",serif;font-size:14px;line-height:1.35;margin:3px 0}
+.demo-note{background:#f3f4ef;color:#53615c}
+@media(max-width:1050px){.home-grid.shell{grid-template-columns:1.45fr 1fr}.editors-column{grid-column:1/-1}.editors-column{display:grid;grid-template-columns:1fr 1fr;gap:22px}.editors-column>.section-heading{grid-column:1/-1}.editor-mini-list{border-top:0;margin-top:0}}
+@media(max-width:700px){.home-grid.shell{grid-template-columns:1fr;gap:25px}.editors-column{display:block}.home-grid .story-body h1{font-size:30px}.latest-column .mini-story,.editor-mini-list .mini-story{grid-template-columns:82px 1fr}.latest-column .mini-story img,.editor-mini-list .mini-story img{width:82px;height:82px}}
+
+.legal-fields,.trending-section{padding-top:55px;padding-bottom:55px}
+.reference-section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px}
+.reference-section-head h2{font-family:"Noto Serif Bengali",serif;font-size:30px;margin:3px 0 0;color:var(--green)}
+.reference-section-head>a{color:var(--green2);font-size:13px;font-weight:600}
+.eyebrow{color:#159b79;font-family:"Noto Sans Bengali",sans-serif;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.legal-field-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.legal-field-card{position:relative;border:1px solid #dfe3df;background:#fff;overflow:hidden}
+.legal-field-card>img{width:100%;height:145px;object-fit:cover}
+.field-icon{position:absolute;left:14px;top:126px;width:38px;height:38px;display:grid;place-items:center;border:3px solid #fff;border-radius:50%;background:var(--green);color:#fff;font:700 11px "Noto Sans Bengali"}
+.legal-field-card h3{font-family:"Noto Serif Bengali";font-size:18px;margin:28px 16px 7px;color:var(--green)}
+.legal-field-card p{font-size:13px;line-height:1.5;margin:0 16px 14px;color:#78827e}
+.legal-field-card>div{border-top:1px solid #edf0ed;display:flex;justify-content:space-between;padding:11px 16px;font-size:12px}
+.legal-field-card b{display:grid;place-items:center;width:23px;height:23px;border:1px solid #dfe3df;border-radius:50%;color:var(--green)}
+.trending-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.trending-card{border:1px solid #dfe3df;border-radius:5px;overflow:hidden;background:#fff}
+.trending-image{height:190px;position:relative;background:#25263a;overflow:hidden}
+.trending-image>img{width:100%;height:100%;object-fit:cover}
+.trend-number{position:absolute;left:12px;top:12px;width:38px;height:38px;display:grid;place-items:center;border:1px solid #d7bc7d;border-radius:50%;background:rgba(16,60,50,.9);color:#fff;font:700 12px "Noto Sans Bengali"}
+.trend-category{position:absolute;right:12px;top:12px;background:#26332f;color:#fff;padding:6px 9px;font:700 9px "Noto Sans Bengali"}
+.trending-copy{padding:14px 16px 16px}
+.trend-meta{display:flex;justify-content:space-between;color:#78827e;font-size:11px}
+.trending-copy h3{font-family:"Noto Serif Bengali";font-size:20px;line-height:1.28;margin:12px 0 8px;color:var(--charcoal)}
+.trending-copy p{font-size:13px;line-height:1.55;color:#78827e}
+.brand-credit{display:flex;align-items:center;gap:8px;border-top:1px solid #edf0ed;padding-top:11px;margin-top:12px}
+.brand-credit img{width:34px;height:34px}
+.brand-credit span{display:grid}.brand-credit b{font-size:11px}.brand-credit small{font-size:9px;color:#78827e}
+@media(max-width:900px){.legal-field-grid{grid-template-columns:repeat(2,1fr)}.trending-grid{grid-template-columns:1fr 1fr}.trending-card:last-child{grid-column:1/-1}}
+@media(max-width:620px){.reference-section-head{align-items:flex-start}.reference-section-head h2{font-size:25px}.legal-field-grid,.trending-grid{grid-template-columns:1fr}.trending-card:last-child{grid-column:auto}.legal-fields,.trending-section{padding-top:38px;padding-bottom:38px}.trending-image{height:210px}}
+
+.featured-authors{padding-top:58px;padding-bottom:58px}
+.featured-author-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.featured-author-card{min-height:260px;border:1px solid #dfe3df;background:#fff;padding:18px}
+.featured-author-avatar{width:62px;height:62px;border:1px solid #dfe3df;border-radius:50%;overflow:hidden;margin-bottom:17px}
+.featured-author-avatar img{width:100%;height:100%;object-fit:cover}
+.contributor-label{color:var(--green2);font:700 9px "Noto Sans Bengali";letter-spacing:.7px}
+.featured-author-card h3{font-family:"Noto Serif Bengali";font-size:19px;margin:5px 0 8px;color:var(--green)}
+.featured-author-card p{font-size:12px;line-height:1.45;margin:0}
+.featured-author-card .author-fields{min-height:55px;margin-top:18px;padding:9px 0;border-top:1px solid #edf0ed;color:#78827e}
+.author-card-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #edf0ed;padding-top:10px;font-size:11px}
+.author-card-foot b{border:1px solid var(--green);border-radius:4px;padding:6px 8px;color:var(--green)}
+.global-community{display:grid;grid-template-columns:.95fr 1.05fr;gap:58px;padding-top:55px;padding-bottom:75px}
+.community-intro h2{font-family:"Noto Serif Bengali";font-size:42px;line-height:1.16;color:var(--green);margin:8px 0 16px}
+.community-intro p{max-width:510px;font-size:15px;line-height:1.65;color:#78827e}
+.community-intro .submit-link{display:inline-block;margin-top:12px}
+.community-published{background:#f2f2ed;padding:38px;min-height:235px}
+.community-published h3{max-width:560px;font-family:"Noto Serif Bengali";font-size:21px;line-height:1.35;color:var(--green)}
+.community-mini{display:flex;align-items:center;gap:8px;margin-top:25px}
+.community-mini img{width:34px;height:34px}.community-mini p{display:grid;margin:0;font-size:11px}.community-mini small{color:#78827e}
+@media(max-width:900px){.featured-author-grid{grid-template-columns:repeat(2,1fr)}.global-community{grid-template-columns:1fr;gap:28px}}
+@media(max-width:620px){.featured-author-grid{grid-template-columns:1fr}.community-intro h2{font-size:32px}.community-published{padding:25px}.featured-authors{padding-top:38px;padding-bottom:38px}}
+
+.shared-values{padding-top:35px;padding-bottom:70px}
+.shared-values-head h2{font-family:"Noto Serif Bengali";font-size:34px;line-height:1.2;color:var(--green);margin:8px 0 25px}
+.shared-values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.shared-values-grid article{border:1px solid #dfe3df;border-radius:7px;padding:22px 20px;min-height:155px}
+.value-icon{display:grid;place-items:center;width:33px;height:33px;border-radius:50%;background:#e3f1ec;color:#159b79;font-size:13px;font-weight:700}
+.shared-values-grid h3{font-family:"Noto Serif Bengali";font-size:18px;margin:12px 0 7px;color:var(--green)}
+.shared-values-grid p{font-size:13px;line-height:1.55;color:#78827e;margin:0}
+.newsletter-cta{background:#123d32;color:#fff;padding:55px 0 25px}
+.newsletter-cta .eyebrow{color:#e1bd78}
+.newsletter-cta-inner{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.newsletter-copy h2{font-family:"Noto Serif Bengali";font-size:40px;line-height:1.1;margin:8px 0}
+.newsletter-copy p{max-width:500px;color:#d8e3df}
+.newsletter-signup{background:rgba(255,255,255,.11);padding:22px;border:1px solid rgba(255,255,255,.16)}
+.newsletter-signup form>div{display:flex}.newsletter-signup input[type=email]{flex:1;border:0;padding:13px}.newsletter-signup button{border:0;background:#c6a45c;color:#103c32;padding:0 18px;font-weight:700}
+.newsletter-signup label{display:block;font-size:11px;margin-top:12px}.newsletter-signup label input{accent-color:#c6a45c}.newsletter-signup small{display:block;color:#bdcbc7;font-size:10px;margin-top:8px}
+.newsletter-links{display:flex;justify-content:flex-end;gap:25px;border-top:1px solid rgba(255,255,255,.15);margin-top:38px;padding-top:18px}
+.newsletter-links a{font-size:12px}
+.footer{background:#fff!important;color:#26332f!important;border-top:1px solid #dfe3df;padding-top:45px}
+.footer-grid{color:#26332f}.footer h3{color:var(--green)!important}.footer a{color:#26332f}.footer p{color:#78827e}.footer-brand strong{color:var(--green)!important}.footer-bottom{color:#78827e;border-top:1px solid #dfe3df!important}.footer-bottom a{color:#78827e}.social-links{display:flex;gap:8px}.social-links a{width:27px;height:27px;display:grid!important;place-items:center;border:1px solid #dfe3df;border-radius:50%;font-size:11px}
+.newsletter input{border:1px solid #dfe3df}.newsletter button{background:var(--green)!important;color:#fff!important}
+.footer-newsletter{min-width:0}
+.footer-newsletter .newsletter{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:0;width:100%;align-items:stretch}
+.footer-newsletter .newsletter input{width:100%;min-width:0;height:42px;border-right:0;padding:10px 11px;border-radius:4px 0 0 4px}
+.footer-newsletter .newsletter button{width:auto;min-width:76px;height:42px;padding:0 12px;border-radius:0 4px 4px 0;white-space:nowrap;font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:13px;line-height:1}
+@media(max-width:900px){.shared-values-grid{grid-template-columns:repeat(2,1fr)}.newsletter-cta-inner{grid-template-columns:1fr;gap:25px}.newsletter-links{justify-content:flex-start;flex-wrap:wrap}}
+@media(max-width:620px){.shared-values-grid{grid-template-columns:1fr}.shared-values-head h2{font-size:28px}.newsletter-copy h2{font-size:32px}.newsletter-signup form>div{display:grid}.newsletter-signup button{padding:12px}.newsletter-links{display:grid}.footer-grid{grid-template-columns:1fr!important}.footer-newsletter .newsletter{grid-template-columns:minmax(0,1fr) 78px}}
+
+/* Bengali article archive */
+.archive-page{background:#fff;padding-bottom:70px}
+.archive-title{padding-top:42px;padding-bottom:24px}
+.archive-title h1{font-family:"Noto Serif Bengali",serif;font-size:34px;color:var(--green);margin:8px 0}
+.archive-title .breadcrumb{margin:0}
+.archive-filter-wrap{border-block:1px solid #dfe3df;margin-bottom:32px}
+.archive-filter{display:grid;grid-template-columns:1.7fr repeat(3,minmax(150px,1fr));gap:14px;padding-top:14px;padding-bottom:14px}
+.archive-filter label{display:grid;gap:5px}.archive-filter label span{font-size:11px;color:#78827e}.archive-filter input,.archive-filter select{height:38px;border:1px solid #ccd4cf;background:#fff;padding:7px 9px;font:13px "Noto Sans Bengali","Hind Siliguri",sans-serif}
+.archive-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:28px}
+.archive-main{min-width:0}.archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.archive-card{border:1px solid #dfe3df;background:#fff;border-radius:4px;overflow:hidden}
+.archive-card-image{height:165px;position:relative;background:#25263a}.archive-card-image img{width:100%;height:100%;object-fit:cover}.archive-card-image span{position:absolute;left:10px;top:10px;background:#26332f;color:#fff;padding:5px 8px;font:700 8px "Noto Sans Bengali";letter-spacing:.5px}
+.archive-card-body{padding:14px}.archive-card-body h2{font-family:"Noto Serif Bengali";font-size:19px;line-height:1.28;margin:0 0 8px;color:var(--green)}
+.archive-card-body p{font-size:12px;line-height:1.5;color:#78827e;margin:0 0 16px}
+.archive-card-credit{display:flex;align-items:center;gap:7px;border-top:1px solid #edf0ed;padding-top:10px}.archive-card-credit img{width:30px;height:30px}.archive-card-credit span{display:grid}.archive-card-credit b{font-size:10px}.archive-card-credit small{font-size:9px;color:#78827e}
+.archive-pagination{display:flex;justify-content:center;gap:7px;margin-top:28px}.archive-pagination a{min-width:34px;text-align:center;border:1px solid #dfe3df;padding:7px 9px;font-size:12px}.archive-pagination .current{background:var(--green);color:#fff;border-color:var(--green)}
+.archive-rail{min-width:0}.rail-heading{border-top:2px solid var(--green);padding-top:7px;margin-bottom:10px}.rail-heading span{font-family:"Noto Serif Bengali";font-size:19px;color:var(--green)}
+.rail-card{border-bottom:1px solid #e5e8e5;padding:9px 0}.rail-card a{display:grid;grid-template-columns:58px 1fr;gap:9px}.rail-card img{width:58px;height:58px;object-fit:cover}.rail-card h3{font-family:"Noto Serif Bengali";font-size:12px;line-height:1.25;margin:0 0 5px}.rail-card p{font-size:9px;color:#78827e;margin:0}
+.topic-rail{margin-top:22px}.topic-rail>a{display:flex;justify-content:space-between;border-bottom:1px solid #e5e8e5;padding:9px 0;font-size:12px}.topic-rail b{color:var(--green)}
+@media(max-width:1050px){.archive-layout{grid-template-columns:minmax(0,1fr) 220px}.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.archive-filter{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.archive-layout{grid-template-columns:1fr}.archive-rail{display:grid;grid-template-columns:1fr 1fr;gap:22px}.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.archive-filter{grid-template-columns:1fr}.archive-grid{grid-template-columns:1fr}.archive-rail{grid-template-columns:1fr}.archive-card-image{height:210px}}
+
+.archive-reference-section{padding-top:55px;padding-bottom:20px}
+.archive-topic-section{padding-bottom:70px}
+.archive-feature-grid,.archive-topic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.archive-feature-card{border:1px solid #dfe3df;border-radius:5px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(38,51,47,.07);transition:transform .18s ease,box-shadow .18s ease}
+.archive-feature-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(38,51,47,.12)}
+.archive-feature-card>a>.archive-feature-media{height:205px;position:relative;background:#25263a}.archive-feature-card img{width:100%;height:100%;object-fit:cover}
+.archive-feature-card>a>.archive-feature-media>span{position:absolute;left:12px;top:12px;background:#26332f;color:#fff;padding:6px 8px;font:700 9px "Noto Sans Bengali"}
+.archive-feature-card h3{font-family:"Noto Serif Bengali";font-size:21px;line-height:1.28;margin:16px 16px 8px;color:var(--green)}
+.archive-feature-card p{font-size:13px;line-height:1.55;color:#78827e;margin:0 16px 16px}
+.archive-feature-card .archive-card-credit{margin:0 14px 14px}
+.archive-topic-card{position:relative;border:1px solid #dfe3df;overflow:hidden;background:#fff;border-radius:5px;transition:transform .18s ease,box-shadow .18s ease}
+.archive-topic-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(38,51,47,.1)}
+.archive-topic-card>img{width:100%;height:165px;object-fit:cover}.archive-topic-card .field-icon{position:absolute;top:147px;left:14px}
+.archive-topic-card h3{font-family:"Noto Serif Bengali";font-size:18px;margin:27px 15px 6px;color:var(--green)}
+.archive-topic-card p{font-size:12px;line-height:1.45;color:#78827e;margin:0 15px 12px}
+.archive-topic-card>div{display:flex;justify-content:space-between;border-top:1px solid #edf0ed;padding:10px 15px;font-size:11px}.archive-topic-card b{display:grid;place-items:center;width:23px;height:23px;border:1px solid #dfe3df;border-radius:50%;color:var(--green)}
+@media(max-width:900px){.archive-feature-grid,.archive-topic-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.archive-feature-grid,.archive-topic-grid{grid-template-columns:1fr}.archive-reference-section{padding-top:38px}}
+
+.archive-feature-card>a{display:grid!important;grid-template-rows:158px 188px 58px;height:410px!important;background:#fff}
+.archive-feature-card>a>div.archive-feature-media{height:158px}
+.archive-feature-card>a>div.archive-feature-media>span{top:14px;left:14px}
+.archive-feature-copy{height:188px;overflow:hidden;padding:18px 18px 8px}
+.archive-feature-copy h3{margin:0 0 10px!important;font-size:22px!important}
+.archive-feature-copy p{min-height:88px}
+.archive-read-link{display:inline-block;color:var(--green);font-size:12px;font-weight:700}
+.archive-feature-card .archive-card-credit{width:calc(100% - 36px);height:58px!important;margin:0 18px;padding-top:10px}
+.archive-card-credit{position:relative}
+.archive-bookmark{margin-left:auto;border:0;background:transparent;color:var(--green);font-size:19px;line-height:1}
+.archive-topic-card{display:grid;grid-template-rows:180px 154px;border:1px solid #dfe3df;border-radius:4px;overflow:visible;background:#fff}
+.archive-topic-media{position:relative;height:180px;overflow:hidden;border-radius:3px 3px 0 0}
+.archive-topic-card>div.archive-topic-media{display:block!important;padding:0!important;border:0!important}
+.archive-topic-media>img{height:100%!important;object-fit:cover}
+.archive-topic-media .field-icon{position:absolute;top:auto!important;bottom:-22px!important;left:14px!important;z-index:3;width:44px;height:44px;border:3px solid #fff}
+.archive-topic-card>div.archive-topic-copy{display:block!important;height:154px;padding:38px 16px 0;border:0!important;overflow:hidden}
+.archive-topic-copy h3{height:38px;display:flex;align-items:flex-start;margin:0 0 3px!important;padding:0!important;font-size:17px!important;line-height:1.22!important}
+.archive-topic-copy p{height:30px;overflow:hidden;margin:0!important;padding:0!important;font-size:11px!important;line-height:1.45!important;color:#78827e}
+.archive-topic-copy>div{height:42px;display:flex!important;justify-content:space-between;align-items:center;border-top:1px solid #edf0ed;padding:7px 0!important;font-size:11px}
+.archive-topic-copy>div b{flex:none}
+
+/* Browser-verified proportions for the lower article archive sections */
+.archive-reference-section{max-width:1050px;padding-top:58px;padding-bottom:18px}
+.archive-topic-section{padding-bottom:72px}
+.archive-reference-section .reference-section-head{margin-bottom:24px}
+.archive-feature-grid{gap:24px}
+.archive-feature-card{min-height:410px}
+.archive-feature-card>a>div.archive-feature-media{height:158px}
+.archive-feature-copy{padding:16px 16px 8px}
+.archive-feature-copy h3{font-size:20px!important;line-height:1.22!important;margin-bottom:8px!important}
+.archive-feature-copy p{min-height:58px;font-size:12px!important;line-height:1.45!important}
+.archive-feature-card .archive-read-link{font-size:11px}
+.archive-feature-card .archive-card-credit{margin-top:0}
+.archive-feature-card{height:410px!important}
+.archive-feature-card>a{height:410px!important}
+.archive-feature-card .archive-feature-copy{height:188px!important;overflow:hidden}
+.archive-feature-card .archive-card-credit{flex:none!important;height:58px!important;margin-bottom:0!important}
+.archive-feature-card .archive-card-credit img{width:30px!important;height:30px!important;object-fit:contain!important;border-radius:3px}
+.archive-feature-card .archive-card-credit span:not(.archive-bookmark){min-width:0}
+.archive-feature-card .archive-card-credit small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.archive-topic-grid{gap:24px}
+.archive-topic-media{height:180px}
+.archive-topic-copy{min-height:150px}
+@media(max-width:900px){
+  .archive-feature-grid,.archive-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .archive-feature-card{min-height:470px}
+}
+@media(max-width:620px){
+  .archive-feature-grid,.archive-topic-grid{grid-template-columns:1fr}
+  .archive-reference-section{padding-top:42px}
+  .archive-feature-card{height:auto!important;min-height:0}
+  .archive-feature-card>a{height:466px!important;grid-template-rows:220px 188px 58px}
+  .archive-feature-card>a>div.archive-feature-media{height:220px}
+}
+
+.research-page{background:#fff;padding-bottom:70px}
+.research-page .archive-title p:last-child{color:#78827e}
+.research-page .archive-layout{grid-template-columns:minmax(0,1fr) 245px}
+.research-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.research-card{min-width:0}
+.research-card .archive-card-image{height:180px}
+.research-card .archive-card-body{min-height:220px;display:flex;flex-direction:column}
+.research-card .archive-card-credit{margin-top:auto}
+.research-card .archive-card-body h2{font-size:18px}
+.research-featured-section,.research-topic-section,.research-latest-section{padding-top:58px;padding-bottom:20px}
+.research-topic-section{padding-bottom:58px}
+.research-featured-card{display:grid;grid-template-columns:1.15fr 1fr;border:1px solid #dfe3df;background:#fff;max-width:1050px;margin:auto}
+.research-featured-media{min-height:330px}.research-featured-media img{width:100%;height:100%;object-fit:cover}
+.research-featured-copy{padding:38px}.research-featured-copy h2{font-family:"Noto Serif Bengali";font-size:29px;line-height:1.25;color:var(--green);margin:12px 0}.research-featured-copy p{color:#78827e;line-height:1.65}
+.research-latest-list{border-top:1px solid #dfe3df}.research-latest-list article{display:grid;grid-template-columns:95px 1fr 160px;gap:18px;border-bottom:1px solid #dfe3df;padding:16px 0}.research-latest-list article>img{width:95px;height:72px;object-fit:cover}.research-latest-list h3{font-family:"Noto Serif Bengali";font-size:19px;margin:5px 0}.research-latest-list p{font-size:12px;color:#78827e;margin:0}.research-latest-list>.meta{text-align:right}
+@media(max-width:900px){.research-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.research-featured-card{grid-template-columns:1fr}.research-featured-media{min-height:250px}}
+@media(max-width:620px){.research-card-grid{grid-template-columns:1fr}.research-featured-copy{padding:25px}.research-latest-list article{grid-template-columns:78px 1fr}.research-latest-list>.meta{grid-column:2;text-align:left}.research-latest-list article>img{width:78px;height:78px}}
+
+.authors-page{background:#fff;padding-bottom:70px}
+.authors-page .archive-title p:last-child{color:#78827e}
+.featured-authors-directory,.authors-all-section,.author-topics-section{padding-top:58px}
+.featured-author-directory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.featured-author-directory-card{border:1px solid #dfe3df;padding:22px;background:#fff}
+.featured-author-directory-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.featured-author-directory-head img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:1px solid #dfe3df}
+.featured-author-directory-head img{background:#edf3ef}
+.featured-author-directory-card{min-height:340px}
+.featured-author-directory-card h3{margin-top:2px}
+.author-directory-bio{min-height:68px}
+.author-directory-row>img{object-fit:cover;background:#edf3ef}
+.featured-author-directory-card .author-directory-foot{margin-top:auto}
+.featured-author-directory-card{display:flex;flex-direction:column}
+.featured-author-directory-head span,.contributor-label{color:var(--green2);font:700 9px "Noto Sans Bengali";letter-spacing:.7px}
+.featured-author-directory-card h3{font-family:"Noto Serif Bengali";font-size:21px;margin:0 0 5px;color:var(--green)}
+.featured-author-directory-card .designation{font-size:13px;color:var(--charcoal);margin:0 0 12px}
+.author-directory-bio{min-height:58px;font-size:12px;line-height:1.55;color:#78827e}
+.author-expertise{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}.author-expertise span{background:#edf3ef;color:var(--green);padding:5px 8px;font-size:10px}
+.author-directory-foot{display:flex;justify-content:space-between;border-top:1px solid #edf0ed;margin-top:18px;padding-top:12px;font-size:11px}.author-directory-foot a{color:var(--green);font-weight:700}
+.author-directory-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.author-directory-row{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;border:1px solid #dfe3df;padding:14px}
+.author-directory-row>img{width:62px;height:62px;border-radius:50%;object-fit:cover}.author-directory-row h3{font-family:"Noto Serif Bengali";font-size:18px;margin:3px 0}.author-directory-row p{font-size:11px;margin:0}.author-directory-row small{display:block;color:#78827e;margin-top:4px}.author-profile-link{font-size:11px;color:var(--green);font-weight:700}
+.author-topic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.author-topic-grid>a{border:1px solid #dfe3df;padding:18px}.author-topic-grid>a>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#edf3ef;color:var(--green);font-weight:700}
+.author-topic-grid h3{font-family:"Noto Serif Bengali";font-size:18px;color:var(--green);margin:12px 0 6px}.author-topic-grid p{font-size:12px;line-height:1.55;color:#78827e;margin:0}
+.author-topic-grid>a>img{width:48px;height:48px;display:block}
+.authors-community{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;margin-top:58px;background:var(--green);color:#fff;padding:38px}.authors-community .eyebrow{color:#d7bc7d}.authors-community h2{font-family:"Noto Serif Bengali";font-size:32px;line-height:1.2;margin:8px 0}.authors-community p{max-width:650px;color:#dce5e1}.authors-community>div:last-child{display:flex;gap:10px}
+@media(max-width:900px){.featured-author-directory-grid,.author-topic-grid{grid-template-columns:repeat(2,1fr)}.author-directory-grid{grid-template-columns:1fr}.authors-community{grid-template-columns:1fr}}
+@media(max-width:620px){.featured-author-directory-grid,.author-topic-grid{grid-template-columns:1fr}.author-directory-row{grid-template-columns:55px 1fr}.author-profile-link{grid-column:2}.authors-community>div:last-child{display:grid}.authors-community h2{font-size:27px}}
+
+.topics-page{background:#fff;padding-bottom:70px}
+.topic-featured-section,.topic-all-section{padding-top:58px}
+.topic-directory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.topic-directory-card{border:1px solid #dfe3df;background:#fff}
+.topic-directory-media{height:170px;position:relative;overflow:hidden}.topic-directory-media img{width:100%;height:100%;object-fit:cover}.topic-directory-media>span{position:absolute;left:14px;top:14px;border-radius:50%;background:var(--green);color:#fff;width:38px;height:38px;display:grid;place-items:center;font-size:10px}
+.topic-directory-copy{padding:16px}.topic-directory-copy h3{font-family:"Noto Serif Bengali";font-size:20px;color:var(--green);margin:0 0 6px}.topic-directory-copy p{min-height:48px;font-size:12px;line-height:1.5;color:#78827e}.topic-directory-copy>div{display:flex;justify-content:space-between;border-top:1px solid #edf0ed;padding-top:10px;font-size:11px}.topic-directory-copy b{color:var(--green)}
+.topic-all-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #dfe3df}.topic-all-grid>a{display:flex;justify-content:space-between;border-bottom:1px solid #dfe3df;padding:14px 12px;font-size:13px}.topic-all-grid b{color:var(--green)}
+.topic-cta{display:grid;grid-template-columns:1fr 1fr auto;gap:30px;align-items:center;background:var(--green);color:#fff;padding:35px;margin-top:58px}.topic-cta .eyebrow{color:#d7bc7d}.topic-cta h2{font-family:"Noto Serif Bengali";font-size:30px;margin:8px 0}.topic-cta p{color:#dce5e1}.topic-cta .submit-link.pale{background:#fff;color:var(--green)}
+.topic-detail-hero{background:#f3f4ef;padding:50px 0}.topic-detail-hero h1{font-family:"Noto Serif Bengali";font-size:42px;color:var(--green);margin:8px 0}.topic-detail-hero p:last-child{color:#78827e}.topic-detail-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:35px;padding-top:45px;padding-bottom:70px}
+.topic-feature-card{display:grid;grid-template-columns:1fr 1fr;border:1px solid #dfe3df}.topic-feature-card>div{min-height:280px}.topic-feature-card img{width:100%;height:100%;object-fit:cover}.topic-feature-card section{padding:28px}.topic-feature-card h3{font-family:"Noto Serif Bengali";font-size:25px;color:var(--green);line-height:1.25}.topic-feature-card p{color:#78827e}
+.topic-detail-publications,.topic-detail-research{padding-top:45px}.topic-publication-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.topic-publication-grid article{border:1px solid #dfe3df}.topic-publication-grid img{width:100%;height:150px;object-fit:cover}.topic-publication-grid .category,.topic-publication-grid h3,.topic-publication-grid p{margin-left:14px;margin-right:14px}.topic-publication-grid h3{font-family:"Noto Serif Bengali";font-size:18px}.topic-publication-grid p{font-size:12px;color:#78827e}
+.topic-research-list article{display:grid;grid-template-columns:120px 1fr;gap:18px;border-bottom:1px solid #dfe3df;padding:15px 0}.topic-research-list img{width:120px;height:90px;object-fit:cover}.topic-research-list h3{font-family:"Noto Serif Bengali";font-size:20px;margin:5px 0}.topic-research-list p{font-size:12px;color:#78827e}
+.topic-detail-sidebar section{border-top:2px solid var(--green);padding:12px 0 22px}.topic-detail-sidebar h2{font-family:"Noto Serif Bengali";font-size:19px}.topic-detail-sidebar section>a{display:flex;justify-content:space-between;border-bottom:1px solid #dfe3df;padding:9px 0;font-size:12px}.topic-author-cta{background:var(--ivory);padding:18px!important}.topic-author-cta a{color:var(--green);font-weight:700}
+@media(max-width:900px){.topic-directory-grid,.topic-publication-grid{grid-template-columns:repeat(2,1fr)}.topic-all-grid{grid-template-columns:repeat(2,1fr)}.topic-detail-layout{grid-template-columns:1fr}.topic-detail-sidebar{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.topic-cta{grid-template-columns:1fr}.topic-feature-card{grid-template-columns:1fr}}
+@media(max-width:620px){.topic-directory-grid,.topic-all-grid,.topic-publication-grid{grid-template-columns:1fr}.topic-detail-sidebar{grid-template-columns:1fr}.topic-feature-card section{padding:22px}.topic-research-list{grid-template-columns:85px 1fr}.topic-research-list img{width:85px;height:85px}}
+
+.community-page{background:#fff;padding-bottom:70px}
+.community-hero{background:#103c32;color:#fff;padding:65px 0}.community-hero .eyebrow{color:#d7bc7d}.community-hero h1{font-family:"Noto Serif Bengali";font-size:44px;line-height:1.18;margin:10px 0}.community-hero p{max-width:700px;color:#dce5e1}.community-hero-actions{display:flex;gap:10px;margin-top:22px}.community-hero-actions .submit-link.pale{background:#fff;color:var(--green)}
+.community-stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #dfe3df;transform:translateY(-28px);background:#fff}.community-stats article{display:grid;padding:18px 20px;border-right:1px solid #dfe3df}.community-stats strong{font-family:"Noto Serif Bengali";font-size:24px;color:var(--green)}.community-stats span{font-size:11px;color:#78827e}
+.community-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:35px}.discussion-card-list{display:grid;gap:14px}.discussion-card{border:1px solid #dfe3df;padding:20px}.discussion-card-top,.discussion-card-foot{display:flex;justify-content:space-between;align-items:center}.discussion-card-top small{color:#78827e}.discussion-card h3{font-family:"Noto Serif Bengali";font-size:21px;color:var(--green);margin:12px 0}.discussion-card p{font-size:13px;color:#78827e}.discussion-card-foot{border-top:1px solid #edf0ed;padding-top:12px;font-size:11px}.discussion-card-foot b{color:var(--green)}.discussion-card-foot a{color:var(--green);font-weight:700}
+.community-side section{border-top:2px solid var(--green);padding-top:12px;margin-bottom:25px}.community-side h2{font-family:"Noto Serif Bengali";font-size:19px}.community-side section>a{display:flex;justify-content:space-between;border-bottom:1px solid #dfe3df;padding:10px 0;font-size:12px}.community-side section>a b{color:#78827e}.community-cta-mini{background:var(--ivory);padding:18px!important}.community-cta-mini a{display:block!important;color:var(--green)!important;border:0!important;font-weight:700}
+.community-new-questions,.community-guidelines,.community-bottom-cta{padding-top:58px}.question-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.question-grid article{border:1px solid #dfe3df;padding:20px}.question-grid h3{font-family:"Noto Serif Bengali";font-size:19px;line-height:1.3;color:var(--green)}.question-grid p{font-size:12px;line-height:1.55;color:#78827e}.question-grid>article>div{display:flex;justify-content:space-between;border-top:1px solid #edf0ed;padding-top:10px;font-size:11px}.question-grid>article>div b{color:var(--green)}
+.guideline-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.guideline-grid article{border:1px solid #dfe3df;padding:18px}.guideline-grid article>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#edf3ef;color:var(--green);font-weight:700}.guideline-grid h3{font-family:"Noto Serif Bengali";font-size:18px;color:var(--green)}.guideline-grid p{font-size:12px;line-height:1.55;color:#78827e}
+.community-bottom-cta{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:var(--green);color:#fff;padding:35px}.community-bottom-cta .eyebrow{color:#d7bc7d}.community-bottom-cta h2{font-family:"Noto Serif Bengali";font-size:32px;margin:8px 0}.community-bottom-cta p{color:#dce5e1}.community-bottom-cta>div:last-child{display:flex;gap:10px}.community-bottom-cta .submit-link.pale{background:#fff;color:var(--green)}
+@media(max-width:900px){.community-layout{grid-template-columns:1fr}.community-side{display:grid;grid-template-columns:1fr 1fr;gap:20px}.community-stats{grid-template-columns:repeat(2,1fr)}.question-grid,.guideline-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.community-hero h1{font-size:34px}.community-stats{grid-template-columns:1fr 1fr}.community-side,.question-grid,.guideline-grid{grid-template-columns:1fr}.community-bottom-cta{grid-template-columns:1fr}.community-bottom-cta>div:last-child{display:grid}.community-stats article:nth-child(2){border-right:0}}
+
+.about-page{background:#fff;padding-bottom:70px}
+.about-hero{background:#103c32;color:#fff;padding:70px 0}.about-hero .eyebrow{color:#d7bc7d}.about-hero h1{font-family:"Noto Serif Bengali";font-size:46px;line-height:1.16;margin:12px 0 18px}.about-hero p:last-child{max-width:760px;color:#dce5e1;font-size:17px;line-height:1.7}.about-hero .breadcrumb{color:#dce5e1}
+.about-introduction{display:grid;grid-template-columns:1fr 1fr;gap:65px;padding-top:65px;padding-bottom:65px}.about-introduction h2{font-family:"Noto Serif Bengali";font-size:34px;line-height:1.22;color:var(--green)}.about-introduction p{color:#78827e;line-height:1.75}
+.about-purpose{background:#f3f4ef;padding:55px 0}.about-purpose-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.about-purpose-grid article{background:#fff;border:1px solid #dfe3df;padding:22px}.about-purpose-grid article>span{color:#159b79;font-weight:700}.about-purpose-grid h3{font-family:"Noto Serif Bengali";color:var(--green);font-size:21px}.about-purpose-grid p{color:#78827e;font-size:13px;line-height:1.55}
+.about-fields{padding-top:58px;padding-bottom:58px}.about-field-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.about-field-grid>a{border:1px solid #dfe3df}.about-field-grid img{width:100%;height:145px;object-fit:cover}.about-field-grid h3{font-family:"Noto Serif Bengali";font-size:19px;color:var(--green);margin:14px 14px 6px}.about-field-grid p{font-size:12px;line-height:1.5;color:#78827e;margin:0 14px 14px}
+.about-editorial{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;padding-top:55px;padding-bottom:55px}.about-editorial h2{font-family:"Noto Serif Bengali";font-size:34px;color:var(--green)}.about-editorial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.about-editorial-grid article{border-top:2px solid var(--gold);padding-top:12px}.about-editorial-grid h3{font-family:"Noto Serif Bengali";font-size:18px}.about-editorial-grid p{font-size:12px;line-height:1.55;color:#78827e}
+.about-values{background:#103c32;color:#fff;padding:55px 0}.about-values .eyebrow{color:#d7bc7d}.about-values .reference-section-head h2{color:#fff}.about-values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.about-values-grid article{border:1px solid rgba(255,255,255,.18);padding:18px}.about-values-grid article>span{color:#d7bc7d}.about-values-grid h3{font-family:"Noto Serif Bengali";font-size:19px}.about-values-grid p{font-size:12px;line-height:1.55;color:#dce5e1}
+.about-values-grid article>img{width:48px;height:48px;display:block;margin-bottom:10px}
+.about-opportunities{padding-top:58px;padding-bottom:58px}.about-opportunity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.about-opportunity-grid article{border:1px solid #dfe3df;padding:22px}.about-opportunity-grid h3{font-family:"Noto Serif Bengali";font-size:21px;color:var(--green)}.about-opportunity-grid p{font-size:13px;line-height:1.55;color:#78827e}.about-opportunity-grid a{color:var(--green);font-weight:700;font-size:12px}
+.about-contact{display:grid;grid-template-columns:1fr auto;gap:35px;align-items:center;background:var(--ivory);padding:35px;margin-bottom:20px}.about-contact h2{font-family:"Noto Serif Bengali";font-size:31px;color:var(--green)}.about-contact p{color:#78827e;max-width:750px}
+@media(max-width:900px){.about-introduction,.about-editorial{grid-template-columns:1fr}.about-field-grid,.about-values-grid{grid-template-columns:repeat(2,1fr)}.about-editorial-grid,.about-purpose-grid,.about-opportunity-grid{grid-template-columns:1fr}.about-contact{grid-template-columns:1fr}}
+@media(max-width:620px){.about-hero h1{font-size:34px}.about-introduction h2,.about-editorial h2{font-size:28px}.about-field-grid,.about-values-grid{grid-template-columns:1fr}.about-introduction{gap:20px;padding-top:45px}.about-contact{padding:25px}}
+
+.support-page{background:#fff;padding-bottom:70px}
+.support-hero{background:#103c32;color:#fff;padding:58px 0}.support-hero.compact{padding:48px 0}.support-hero .eyebrow{color:#d7bc7d}.support-hero h1{font-family:"Noto Serif Bengali";font-size:42px;margin:8px 0}.support-hero p:last-child{max-width:760px;color:#dce5e1}.support-hero .breadcrumb{color:#dce5e1}
+.support-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:38px;padding-top:55px}.support-main h2{font-family:"Noto Serif Bengali";color:var(--green)}.support-sidebar section{border-top:2px solid var(--green);padding:12px 0 22px}.support-sidebar h2{font-family:"Noto Serif Bengali";font-size:19px}.support-sidebar a{display:block;padding:8px 0;font-size:12px}.support-sidebar p{font-size:12px;line-height:1.6;color:#78827e}
+.support-form{display:grid;gap:16px}.support-form label{display:grid;gap:6px;font-size:13px}.support-form input,.support-form select,.support-form textarea{border:1px solid #ccd4cf;padding:11px;font-family:inherit}.support-form textarea{min-height:170px}.support-form button{justify-self:start;border:0;background:var(--green);color:#fff;padding:11px 18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.faq-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:45px;padding-top:55px}.faq-categories{border-top:2px solid var(--green);align-self:start}.faq-categories a{display:block;border-bottom:1px solid #dfe3df;padding:11px 0;font-size:13px}.faq-list section{padding-bottom:28px}.faq-list h2{font-family:"Noto Serif Bengali";color:var(--green)}.faq-item{border-bottom:1px solid #dfe3df}.faq-item button{width:100%;display:flex;justify-content:space-between;border:0;background:#fff;padding:17px 0;text-align:right;font:600 16px "Hind Siliguri"}.faq-item div{padding:0 0 16px;color:#78827e}
+.document-layout{display:grid;grid-template-columns:210px minmax(0,800px);gap:55px;padding-top:55px}.document-toc{border-top:2px solid var(--green);align-self:start}.document-toc h2{font-family:"Noto Serif Bengali";font-size:19px}.document-toc a{display:block;border-bottom:1px solid #dfe3df;padding:9px 0;font-size:12px}.document-content{max-width:800px}.document-content h1{font-family:"Noto Serif Bengali";color:var(--green)}.document-content section{border-top:1px solid #dfe3df;padding:20px 0}.document-content h2{font-family:"Noto Serif Bengali";color:var(--green)}.document-content p{line-height:1.75}.draft-note{background:#f3f4ef;border-left:4px solid var(--gold);padding:14px;font-size:13px}
+.security-note{border-left:4px solid var(--gold);background:#f3f4ef;padding:15px}.security-list{line-height:2}
+@media(max-width:900px){.support-layout,.faq-layout,.document-layout{grid-template-columns:1fr}.document-toc,.faq-categories{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.document-toc a,.faq-categories a{text-align:center}}
+@media(max-width:620px){.support-hero h1{font-size:34px}.form-grid{grid-template-columns:1fr}.document-toc,.faq-categories{grid-template-columns:repeat(2,1fr)}}
+
+.support-hero{position:relative;overflow:hidden}
+.support-hero::after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(215,188,125,.22);border-radius:50%;right:-70px;top:-120px}
+.support-layout,.document-layout,.faq-layout{max-width:1050px}
+.support-main{background:#fff}
+.support-sidebar{align-self:start}
+.contact-help-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#dfe3df;border:1px solid #dfe3df;margin-top:-28px;position:relative;z-index:2}
+.contact-help-strip a{display:grid;background:#fff;padding:18px}.contact-help-strip b{color:var(--green)}.contact-help-strip span{font-size:12px;color:#78827e;margin-top:5px}
+.support-form{border:1px solid #dfe3df;padding:24px}
+.support-form>label{margin-top:14px}
+.support-form input,.support-form select,.support-form textarea{background:#fff}
+.faq-layout{padding-bottom:70px}.faq-categories{background:#f8f7f1;padding:8px 14px}.faq-categories a{padding:12px 8px}.faq-list section{scroll-margin-top:110px}.faq-item button b{transition:transform 180ms ease}.faq-item button[aria-expanded="true"] b{transform:rotate(45deg)}
+.document-layout{padding-bottom:70px}.document-toc{background:#f8f7f1;padding:8px 14px}.document-content section{scroll-margin-top:110px}.document-content section h2{padding-bottom:8px;border-bottom:1px solid #edf0ed}
+@media(max-width:900px){.contact-help-strip{grid-template-columns:1fr;margin-inline:24px}.document-layout,.faq-layout{padding-inline:24px}}
+@media(max-width:620px){.contact-help-strip{margin-inline:16px}.support-layout,.document-layout,.faq-layout{padding-inline:16px}.support-form{padding:17px}}
+
+.auth-body{background:#fff}
+.auth-shell{min-height:100vh;display:grid;grid-template-columns:minmax(420px,48%) minmax(520px,52%)}
+.auth-story{min-height:100vh;background-image:linear-gradient(90deg,rgba(7,16,14,.94),rgba(7,16,14,.62)),var(--auth-image);background-size:cover;background-position:center;color:#fff;padding:38px 54px;display:flex;flex-direction:column}
+.auth-brand{display:flex;align-items:center;gap:10px;color:#fff}.auth-brand img{width:46px;height:46px}.auth-brand strong{display:block;font-family:"Noto Sans Bengali";font-size:19px}.auth-brand small{display:block;font-size:8px;letter-spacing:1.2px}
+.auth-story-copy{margin:auto 0}.auth-story-copy .eyebrow{color:#d7bc7d}.auth-story-copy h2{font-family:"Noto Serif Bengali";font-size:58px;line-height:1.08;margin:12px 0}.auth-story-copy p{max-width:480px;color:#dce5e1;font-size:16px;line-height:1.7}.auth-story-copy blockquote{max-width:480px;border-top:1px solid rgba(255,255,255,.25);padding-top:18px;font-family:"Noto Serif Bengali";font-style:italic;color:#eef3f1}
+.auth-story-foot{font-family:"Noto Sans Bengali";font-size:9px;letter-spacing:2px;color:#d7bc7d}
+.auth-panel{position:relative;display:grid;align-content:center;padding:50px 11% 30px}.auth-home{position:absolute;top:38px;left:11%;color:#78827e;font-size:13px}.auth-form-wrap{width:min(520px,100%);margin:auto}.auth-form-wrap.register{width:min(590px,100%)}.auth-kicker{display:block;color:#159b79;font:700 10px "Noto Sans Bengali";letter-spacing:1.5px;text-transform:uppercase}.auth-form-wrap h1{font-family:"Noto Serif Bengali";font-size:42px;line-height:1.15;color:var(--green);margin:9px 0 12px}.auth-lead{color:#78827e;line-height:1.65;margin-bottom:28px}.auth-form{display:grid;gap:16px}.auth-form>label,.auth-form-grid>label{display:grid;gap:7px;font-family:"Noto Sans Bengali";font-size:12px;font-weight:600}.auth-form input,.auth-form select{width:100%;height:46px;border:1px solid #ccd4cf;border-radius:5px;padding:10px 12px;font-family:"Hind Siliguri","Noto Sans Bengali";background:#fff}.auth-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.password-field{display:flex!important;position:relative}.password-field input{padding-right:62px}.password-field button{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--green);font:600 11px "Noto Sans Bengali"}
+.auth-form-row{display:flex;justify-content:space-between;align-items:center;font-size:12px}.auth-form-row a{color:var(--green);font-weight:600}.check{display:flex!important;grid-auto-flow:column;grid-template-columns:auto 1fr;align-items:center;gap:7px!important;font-weight:400!important}.check input{width:auto!important;height:auto!important}.auth-primary{height:46px;border:0;border-radius:5px;background:var(--green);color:#fff;font:600 14px "Noto Sans Bengali"}.auth-divider{display:flex;align-items:center;gap:12px;color:#9aa29e;font-size:11px;margin:22px 0}.auth-divider::before,.auth-divider::after{content:"";height:1px;background:#e2e6e2;flex:1}.oauth-button{height:46px;border:1px solid #ccd4cf;border-radius:5px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:13px;font-weight:600}.oauth-button b{font:700 16px Arial;color:#4285f4}.auth-switch{text-align:center;color:#78827e;font-size:12px;margin-top:22px}.auth-switch a{color:var(--green);font-weight:700}.auth-disclaimer{position:absolute;bottom:18px;left:11%;right:11%;text-align:center;color:#9aa29e;font-size:9px}
+.auth-secondary{min-height:42px;padding:10px 16px;border:1px solid #cbd6cf;border-radius:5px;background:#fff;color:var(--green);font:600 13px "Noto Sans Bengali";cursor:pointer}
+.auth-secondary:hover{background:#f3f6f2}
+.auth-primary:disabled,.auth-secondary:disabled{opacity:.6;cursor:wait}
+.button-link{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;text-decoration:none}
+.account-shell{max-width:980px}
+.account-shell>h1{font-family:"Noto Serif Bengali";color:var(--green)}
+.account-shell>p{color:#68756f}
+.account-form,.security-grid .auth-card{background:#fff;border:1px solid #e1e6e1;padding:24px}
+.account-form label,.security-grid label{display:grid;gap:7px;color:#34433b;font-size:13px;font-weight:600}
+.account-form input,.account-form textarea,.security-grid input{width:100%;padding:11px 12px;border:1px solid #cfd8d1;border-radius:4px;font:400 14px "Noto Sans Bengali";color:#24342d}
+.account-form input:disabled{background:#f2f4f1;color:#77827c}
+.account-form small{font-weight:400;color:#718078}
+.auth-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.security-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0}
+.security-grid h2,.security-activity h2{color:var(--green);font-family:"Noto Serif Bengali"}
+.security-activity{margin:20px 0;padding:24px}
+.security-activity ul{padding-left:22px}
+.security-activity li{padding:9px 0;border-bottom:1px solid #edf0ed}
+.session-item{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid #e7ebe7}
+.session-item p{margin:5px 0;color:#6b7771;font-size:12px}
+.session-item span{font-size:11px;color:#47725d}
+.password-meter>div{height:5px;background:#e8ece8;border-radius:5px;overflow:hidden}
+.password-meter>div>span{display:block;width:25%;height:100%;background:#c66b4b;transition:width .2s ease,background .2s ease}
+.password-meter>div>span[data-strength="1"]{width:60%;background:#c79b42}
+.password-meter>div>span[data-strength="2"]{width:100%;background:#3b8560}
+.password-meter small{display:block;margin-top:5px;color:#728078;font-size:11px}
+.auth-form button.auth-secondary{height:auto}
+@media(max-width:700px){.auth-form-grid,.security-grid{grid-template-columns:1fr}.account-form,.security-grid .auth-card,.security-activity{padding:18px}.session-item{align-items:flex-start;flex-direction:column}}
+@media(max-width:1050px){.auth-shell{grid-template-columns:minmax(330px,42%) minmax(480px,58%)}.auth-story{padding:32px}.auth-story-copy h2{font-size:48px}.auth-panel{padding-inline:8%}.auth-home{left:8%}.auth-disclaimer{left:8%;right:8%}}
+@media(max-width:780px){.auth-shell{grid-template-columns:1fr}.auth-story{display:none}.auth-panel{min-height:100vh;padding:70px 24px 45px}.auth-home{left:24px}.auth-form-wrap,.auth-form-wrap.register{max-width:520px}.auth-disclaimer{left:24px;right:24px}}
+@media(max-width:520px){.auth-panel{padding-inline:18px}.auth-form-wrap h1{font-size:34px}.auth-form-grid{grid-template-columns:1fr}.auth-form-row{gap:12px}.auth-home{left:18px}}
